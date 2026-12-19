@@ -218,7 +218,6 @@
     .activity-card.turns .icon { background: var(--mint); }
     .activity-card h3 { margin-bottom: 6px; font-size: 1.17rem; letter-spacing: -.02em; }
     .activity-card p { margin: 0; color: var(--muted); font-size: .93rem; }
-    .card-arrow { position: absolute; right: 20px; bottom: 17px; color: var(--green); font-size: 1.2rem; }
     .gentle-note {
       display: flex;
       align-items: flex-start;
@@ -709,51 +708,47 @@
         if (!card) return "";
         const prefix = `${state.name}, `;
         if (state.activity === "math") {
-          if (state.phase === "answer") return `${prefix}${card.answerWords} Count the groups if you would like to check.`;
-          return `${prefix}what is ${card.a} times ${card.b}? There are ${card.b} groups of ${card.a} circles.`;
+          if (state.phase === "answer") return `${prefix}${card.answerWords}`;
+          return `${prefix}what is ${card.a} times ${card.b}?`;
         }
         if (state.phase === "answer") {
           const answer = state.hintVisible && card.full ? card.full : card.answer;
-          return `${prefix}${String(answer).replace(/_+/g, "your answer")}${card.starter ? ` Some ideas are ${card.starter.replaceAll("·", ", ")}.` : ""}${card.turn ? ` ${card.turn}` : ""}`;
+          return `${prefix}${String(answer).replace(/_+/g, "your answer")}`;
         }
         return `${prefix}${card.question}`;
       }
 
       function getNarration() {
         if (state.screen === "welcome") {
-          return "Welcome to Little Steps. Tell me your name to get started, then press Come on in.";
+          return "Welcome to Little Steps.";
         }
         if (state.screen === "home") {
-          return `Hi, ${state.name}! Choose an activity: Times tables, Talk with me, Comprehension, or Taking turns. You can pause, ask for help, answer in your own way, or skip a question.`;
+          return `Hi, ${state.name}. Times tables. Talk with me. Comprehension. Taking turns.`;
         }
         if (state.screen === "chapters") {
           const chapters = getChapters();
-          return `${state.name}, ${activities[state.activity].title}. Choose a chapter. ${chapters.map(chapter => `${chapter.title}, ${chapter.cards.length} pages`).join(". ")}. You can go back whenever you like.`;
+          return `${state.name}. ${activities[state.activity].title}. ${chapters.map(chapter => chapter.title).join(". ")}.`;
         }
         if (state.screen === "session") {
-          const card = state.sessionCards[state.round];
-          if (!card) return `${state.name}, your story is finished.`;
-          if (state.phase === "pause") return `${state.name}, quiet thinking time. Take the time you need. Tap “I’m ready” whenever you want to see the answer.`;
-          if (state.phase === "answer") return `${getQuestionNarration()} You can try this page again, or choose how it went.`;
-          const nextStep = state.activity === "math" ? "I’ll work it out" : state.activity === "talk" ? "Quiet lips, wait" : "Look and think";
-          return `Page ${state.round + 1} of ${state.sessionCards.length}. ${getQuestionNarration()} Tap “Read it to me” to hear it again. When you are ready, choose “${nextStep}”.`;
+          if (state.phase === "pause") return `${state.name}, quiet thinking time.`;
+          return getQuestionNarration();
         }
         if (state.screen === "steps") {
-          return `${state.name}, your talking steps: listen to the question, keep your lips quiet, think about your answer, then answer in your own way.`;
+          return `${state.name}. Talking steps.`;
         }
         if (state.screen === "chart") {
-          return `${state.name}, this is your star chart. Stars show the answers you shared in your own way.`;
+          return `${state.name}. Star chart.`;
         }
         if (state.completed) {
-          return `All done for now, ${state.name}. ${state.activity === "turns" ? "You made space for each other. Taking turns can look different for everyone." : state.activity === "talk" ? "Every answer, shared answer, and pause was part of your practice." : "You kept exploring, one question at a time."} You earned ${state.score} ${state.score === 1 ? "star" : "stars"}.`;
+          return `All done, ${state.name}. You earned ${state.score} ${state.score === 1 ? "star" : "stars"}.`;
         }
         if (state.activity === "turns") {
           if (state.turnGame === null) {
-            return `Taking turns. Choose a comfortable quiet pause, then choose a game: ${turnGames.map(game => game.title).join(", ")}. Watching, pointing, and taking a break are okay.`;
+            return `Taking turns. ${turnGames.map(game => game.title).join(". ")}.`;
           }
           const childTurn = state.turnIndex % 2 === 0;
           const game = turnGames[state.turnGame];
-          return `${game.title}. Turn ${Math.floor(state.turnIndex / 2) + 1} of 3. ${childTurn ? `${state.name}, it's your turn. Choose one small thing to do, point to an idea, or watch. When you feel done, pass the turn.` : `It's your partner's turn. Grown-up, follow ${state.name}'s lead, take a small turn, and leave space for them to respond.`} The quiet pause is ${waitLevels[state.waitLevel] === 0 ? "off" : `${waitLevels[state.waitLevel]} seconds`}. You can ask for more time or finish when you're ready.`;
+          return `${game.title}. ${childTurn ? `${state.name}, your turn.` : "Partner's turn."}`;
         }
         return "";
       }
@@ -934,7 +929,6 @@
             <span class="icon" aria-hidden="true">${activity.icon}</span>
             <h3>${escapeHTML(activity.title)}</h3>
             <p>${escapeHTML(activity.description)}</p>
-            <span class="card-arrow" aria-hidden="true">↗</span>
           </button>
         `).join("");
         const badges = [

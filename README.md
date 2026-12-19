@@ -15,6 +15,6 @@ Enter a name to see the activity menu. The grown-up corner lets an adult persona
 
 ## Accessibility and pacing
 
-The interface supports keyboard focus, screen-reader labels, small screens, and reduced-motion preferences. Screens and prompts are read aloud automatically using the browser's built-in speech synthesis, with the child's name included in activity prompts. **Read aloud** repeats the current screen, **Read it to me** repeats a question, and **Stop voice** stops speech. If speech fails, the read-aloud controls can be used to retry.
+The interface supports keyboard focus, screen-reader labels, small screens, and reduced-motion preferences. Speech reads only the activity names, question/task, numbers, or revealed answer—not page instructions or progress text. Activity prompts include the child's name. **Read aloud** repeats the current short prompt, **Read it to me** repeats the question, and **Stop voice** stops speech. If speech fails, the read-aloud controls can be used to retry.
 
 Each page has a quiet pause, answer reveal, self-rating, and a retry option. Pages marked “Not yet” or “I had help” can be practised again at the end of the chapter. Activities have no countdown pressure, and children can pause or leave at any point. The turn-taking activity supports non-speaking participation and lets the child choose a play activity and adjust the wait length while playing.
