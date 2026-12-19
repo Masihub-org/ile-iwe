@@ -882,8 +882,10 @@
 
       function render() {
         stopTimer();
+        stopSpeaking();
         starCount.textContent = String(state.stars);
         document.body.classList.toggle("night-theme", state.nightMode);
+        readAloudButton.hidden = state.screen !== "session" && !(state.screen === "activity" && state.activity === "turns");
         if (state.screen === "welcome") app.innerHTML = renderWelcome();
         else if (state.screen === "home") app.innerHTML = renderHome();
         else if (state.screen === "chapters") app.innerHTML = renderChapterList();
@@ -901,7 +903,6 @@
         if (state.screen === "activity" && state.activity === "turns" && state.turnGame !== null && state.turnIndex < 6) {
           startWaitTimer();
         }
-        speak(getNarration());
       }
 
       function renderWelcome() {
