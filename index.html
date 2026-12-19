@@ -331,7 +331,10 @@
       aspect-ratio: 1;
       place-items: center;
       border-radius: 50%;
+      border: 0;
       background: conic-gradient(var(--ring-color, #c05a43) 0deg var(--ring-progress, 0deg), rgb(255 255 255 / 80%) var(--ring-progress, 0deg) 360deg);
+      cursor: pointer;
+      padding: 0;
     }
     .phase-ring::before {
       position: absolute;
@@ -598,6 +601,7 @@
         turnIndex: 0,
         timer: null,
         remaining: 0,
+        countdownPaused: false,
         chapter: null,
         chapterIndex: 0,
         sessionCards: [],
@@ -606,6 +610,7 @@
         missedCards: [],
         retrying: false,
         phase: "ask",
+        autoReadQuestion: false,
         pauseSeconds: 5,
         chapterStats: {},
         nightMode: false,
@@ -823,7 +828,9 @@
         state.retrying = Boolean(cardsOverride);
         state.round = 0;
         state.phase = "ask";
+        state.autoReadQuestion = true;
         state.hintVisible = false;
+        state.countdownPaused = false;
         state.completed = false;
         state.screen = "session";
         render();
@@ -851,6 +858,7 @@
         } else {
           state.round += 1;
           state.phase = "ask";
+          state.autoReadQuestion = true;
           state.hintVisible = false;
         }
         render();
@@ -858,7 +866,7 @@
 
       function startStoryPauseCountdown() {
         const duration = state.pauseSeconds;
-        state.remaining = duration;
+        if (state.countdownPaused) return;
         if (duration <= 0) {
           state.phase = "answer";
           render();
@@ -866,6 +874,8 @@
         }
         const caption = document.getElementById("wait-caption");
         const ring = document.getElementById("phase-ring");
+        if (caption) caption.textContent = `Quiet thinking time · ${state.remaining} seconds`;
+        if (ring) ring.style.setProperty("--ring-progress", `${Math.round(((duration - state.remaining) / duration) * 360)}deg`);
         state.timer = window.setInterval(() => {
           state.remaining = Math.max(0, state.remaining - 1);
           if (caption) caption.textContent = state.remaining > 0
@@ -902,6 +912,10 @@
         if (state.screen === "session" && state.phase === "pause") startStoryPauseCountdown();
         if (state.screen === "activity" && state.activity === "turns" && state.turnGame !== null && state.turnIndex < 6) {
           startWaitTimer();
+        }
+        if (state.screen === "session" && state.phase === "ask" && state.autoReadQuestion) {
+          state.autoReadQuestion = false;
+          speak(getQuestionNarration());
         }
       }
 
@@ -1098,8 +1112,8 @@
           : "";
         const phasePanel = state.phase === "pause"
           ? `<div class="story-phase">
-              <div class="phase-ring" id="phase-ring" style="--ring-color:${color};--ring-progress:0deg" role="img" aria-label="Quiet thinking time"><span>${state.activity === "talk" ? "🤫" : "?"}</span></div>
-              <p class="phase-caption" id="wait-caption">Quiet thinking time · ${state.remaining} seconds</p>
+              <button class="phase-ring" id="phase-ring" type="button" data-action="toggle-countdown" style="--ring-color:${color};--ring-progress:${Math.round(((state.pauseSeconds - state.remaining) / state.pauseSeconds) * 360)}deg" aria-label="${state.countdownPaused ? "Resume" : "Pause"} the thinking timer" aria-pressed="${state.countdownPaused}"><span aria-hidden="true">${state.countdownPaused ? "▶" : "⏸"}</span></button>
+              <p class="phase-caption" id="wait-caption" aria-live="polite">${state.countdownPaused ? "Timer paused · ready when you are" : `Quiet thinking time · ${state.remaining} seconds`}</p>
             </div>`
           : state.phase === "answer"
             ? `<div class="story-phase">
@@ -1395,11 +1409,18 @@
         if (action === "start-pause") {
           state.phase = "pause";
           state.remaining = state.pauseSeconds;
+          state.countdownPaused = false;
+          render();
+          return;
+        }
+        if (action === "toggle-countdown") {
+          state.countdownPaused = !state.countdownPaused;
           render();
           return;
         }
         if (action === "finish-pause") {
           stopTimer();
+          state.countdownPaused = false;
           state.phase = "answer";
           render();
           return;
@@ -1415,6 +1436,7 @@
         }
         if (action === "retry-card") {
           state.phase = "ask";
+          state.autoReadQuestion = true;
           state.hintVisible = false;
           render();
           return;
