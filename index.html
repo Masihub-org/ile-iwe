@@ -22,6 +22,16 @@
       --line: #dce6dc;
       --focus: #e1a735;
       --shadow: 0 12px 32px rgb(34 61 48 / 8%);
+      --tint1: #ffe4d6;
+      --tint2: #d9f1e7;
+      --tint3: #fdf0c8;
+      --tint4: #eae2f3;
+      --tint5: #deebf8;
+      --deep1: #c05a43;
+      --deep2: #1f7d70;
+      --deep3: #a3742b;
+      --deep4: #6e568a;
+      --deep5: #3d6a96;
       font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
     }
 
@@ -82,6 +92,9 @@
       font-size: .9rem;
       font-weight: 700;
     }
+    .voice-controls { display: flex; align-items: center; gap: 7px; }
+    .voice-controls .button { min-height: 40px; padding: 8px 12px; font-size: .88rem; }
+    .voice-status { max-width: 190px; color: var(--muted); font-size: .78rem; }
     main { padding-block: 36px 64px; }
     .welcome {
       position: relative;
@@ -232,8 +245,154 @@
       background: #fff;
       color: var(--ink);
     }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--card);
+      color: var(--ink);
+    }
     .field-help { grid-column: 1 / -1; margin: -4px 0 0; color: var(--muted); font-size: .86rem; }
     .activity-view { max-width: 860px; margin-inline: auto; }
+    .chapter-view { max-width: 720px; margin-inline: auto; }
+    .chapter-list { display: grid; gap: 12px; }
+    .chapter-card {
+      display: flex;
+      width: 100%;
+      min-height: 100px;
+      align-items: center;
+      gap: 15px;
+      padding: 16px 19px;
+      border: 0;
+      border-radius: 22px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .chapter-card:hover { filter: brightness(.98); }
+    .chapter-icon {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 78%);
+      font-size: 30px;
+    }
+    .chapter-copy { flex: 1; min-width: 0; }
+    .chapter-number { font-size: .72rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .chapter-name { margin: 1px 0 2px; font-size: 1.2rem; font-weight: 850; letter-spacing: -.025em; }
+    .chapter-detail { margin: 0; color: var(--muted); font-size: .87rem; font-weight: 650; }
+    .chapter-stars { white-space: nowrap; color: #96671b; font-weight: 800; }
+    .book-cover {
+      margin-bottom: 22px;
+      padding: 26px;
+      border-radius: 27px;
+      background: linear-gradient(135deg, #dceaf7, #c4e6d9);
+    }
+    .book-cover h1 { margin-bottom: 7px; font-size: clamp(1.9rem, 5vw, 2.8rem); }
+    .book-cover p { margin: 0; color: var(--muted); }
+    .storybook-page {
+      display: flex;
+      width: min(560px, 100%);
+      min-height: min(820px, calc(100vh - 140px));
+      flex-direction: column;
+      margin-inline: auto;
+      padding: 20px 19px 24px;
+      border-radius: 23px;
+      background: var(--page-tint, #fff0e3);
+    }
+    .story-header { display: flex; align-items: center; gap: 11px; }
+    .story-header .button { width: 45px; min-height: 45px; flex: 0 0 auto; padding: 6px; border-radius: 50%; font-size: 1.3rem; }
+    .story-title { flex: 1; min-width: 0; }
+    .story-title .eyebrow { margin-bottom: 2px; }
+    .story-title h2 { margin: 0; font-size: 1.15rem; line-height: 1.15; }
+    .page-count { flex: 0 0 auto; padding: 7px 12px; border-radius: 99px; background: rgb(255 255 255 / 78%); font-size: .82rem; font-weight: 800; }
+    .story-content { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 22px 0; text-align: center; }
+    .story-visual {
+      display: grid;
+      min-height: 165px;
+      place-items: center;
+      margin: 0 auto 15px;
+      padding: 16px 25px;
+      border-radius: 47% 53% 52% 48% / 54% 46% 54% 46%;
+      background: rgb(255 255 255 / 82%);
+      font-size: 5.5rem;
+    }
+    .story-visual svg { width: min(100%, 290px); height: auto; }
+    .story-question { margin: 0 auto; color: var(--question-color, #c05a43); font-size: clamp(1.7rem, 5vw, 2.35rem); font-weight: 900; line-height: 1.2; letter-spacing: -.03em; }
+    .story-read { margin-top: 13px; }
+    .story-phase { display: grid; justify-items: center; gap: 10px; margin-top: 22px; }
+    .phase-ring {
+      position: relative;
+      display: grid;
+      width: 145px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--ring-color, #c05a43) 0deg var(--ring-progress, 0deg), rgb(255 255 255 / 80%) var(--ring-progress, 0deg) 360deg);
+    }
+    .phase-ring::before {
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      background: var(--page-tint, #fff0e3);
+      content: "";
+    }
+    .phase-ring span { position: relative; z-index: 1; font-size: 2.3rem; }
+    .phase-caption { margin: 0; color: var(--question-color, #c05a43); font-weight: 800; }
+    .story-answer { margin: 18px 0 0; font-size: clamp(1.45rem, 4vw, 1.9rem); font-weight: 850; line-height: 1.3; }
+    .story-answer-note { margin: 8px 0 0; color: var(--muted); font-size: .92rem; font-weight: 700; }
+    .story-footer { display: grid; gap: 10px; }
+    .story-footer .button { width: 100%; min-height: 58px; border-radius: 21px; font-size: 1.05rem; }
+    .answer-ratings { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+    .answer-ratings .button { min-height: 57px; padding: 9px; font-size: .95rem; }
+    .dot-groups { display: grid; grid-template-columns: repeat(var(--groups-per-row), max-content); justify-content: center; gap: 16px 20px; }
+    .dot-group { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .counting-dot { width: clamp(18px, 3.2vw, 24px); aspect-ratio: 1; border-radius: 50%; background: var(--dot-color, #ef806b); }
+    .two-choice-pictures { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 4vw, 24px); }
+    .two-choice-pictures span { font-size: clamp(3rem, 13vw, 5.2rem); }
+    .talking-steps { display: grid; gap: 11px; }
+    .talking-step { display: flex; align-items: center; gap: 14px; padding: 15px; border-radius: 18px; background: var(--mint); }
+    .talking-step span { font-size: 2.1rem; }
+    .talking-step p { margin: 0; font-weight: 750; }
+    .badge-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 20px 0; }
+    .badge { display: grid; justify-items: center; gap: 5px; color: var(--muted); font-size: .72rem; font-weight: 750; text-align: center; }
+    .badge span { display: grid; width: 51px; height: 51px; place-items: center; border-radius: 50%; background: #fff; font-size: 1.5rem; }
+    .badge.earned span { background: #fff0c8; }
+    .chart-list { display: grid; gap: 10px; }
+    .chart-row { display: flex; align-items: center; gap: 13px; padding: 12px 15px; border-radius: 18px; }
+    .chart-row .chapter-icon { width: 48px; height: 48px; font-size: 1.5rem; }
+    .chart-row p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .parent-setup { overflow: hidden; }
+    .parent-setup .settings-group { display: grid; gap: 12px; }
+    .parent-setup .field { font-size: .82rem; }
+    .settings-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .night-theme {
+      --ink: #ede8f0;
+      --muted: #b7adbf;
+      --paper: #242030;
+      --card: #302b3d;
+      --line: #494255;
+      --mint: #293d37;
+      --tint1: #3d2e2b;
+      --tint2: #273b36;
+      --tint3: #3b3527;
+      --tint4: #332e40;
+      --tint5: #2a3444;
+      --deep1: #f0a08c;
+      --deep2: #7cc9bc;
+      --deep3: #e2bc71;
+      --deep4: #b9a3d0;
+      --deep5: #93b5da;
+      background: #242030;
+    }
+    .night-theme .activity-card, .night-theme .activity-panel, .night-theme .parent-setup { background: var(--card); }
+    .night-theme .welcome { background: linear-gradient(120deg, #302b3d, #2b3543); }
+    .night-theme .button.secondary { background: #353044; color: var(--ink); }
+    .night-theme .story-visual { background: rgb(255 255 255 / 12%); }
     .activity-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
     .back-button { padding: 8px 2px; border: 0; background: none; color: var(--green-dark); cursor: pointer; font-weight: 750; }
     .progress-wrap { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-bottom: 22px; color: var(--muted); font-size: .87rem; font-weight: 700; }
@@ -248,54 +407,7 @@
     }
     .activity-panel h1 { margin-bottom: 9px; font-size: clamp(1.9rem, 4vw, 2.8rem); }
     .activity-panel .intro { margin-bottom: 25px; color: var(--muted); }
-    .prompt-box {
-      margin: 18px 0 20px;
-      padding: clamp(20px, 4vw, 31px);
-      border: 1px solid #e8ede7;
-      border-radius: 20px;
-      background: #f8faf6;
-      text-align: center;
-    }
-    .prompt-illustration { display: flex; justify-content: center; gap: 17px; margin-bottom: 15px; font-size: clamp(2.5rem, 7vw, 4rem); }
-    .scene-picture { position: relative; width: 190px; height: 128px; margin: 0 auto 15px; }
-    .scene-object, .scene-subject { position: absolute; display: block; font-size: 3.5rem; line-height: 1; }
-    .scene-object { z-index: 1; left: 60px; top: 31px; }
-    .scene-subject { font-size: 2.8rem; }
-    .position-under { left: 76px; top: 78px; }
-    .position-in { z-index: 2; left: 75px; top: 55px; }
-    .position-on { left: 76px; top: 0; }
-    .position-beside { left: 137px; top: 50px; }
-    .position-behind { z-index: 0; left: 59px; top: 51px; }
-    .prompt-text { margin: 0; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 780; letter-spacing: -.025em; }
-    .prompt-help { margin: 9px 0 0; color: var(--muted); }
-    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .choice {
-      min-height: 62px;
-      padding: 13px 16px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: #fff;
-      cursor: pointer;
-      font-size: 1.08rem;
-      font-weight: 750;
-      transition: border-color .16s ease, background .16s ease;
-    }
-    .choice:hover:not(:disabled) { border-color: #9cbea4; background: #f4faf4; }
-    .choice.correct { border-color: #7caf88; background: #e7f5e9; }
-    .choice.try-again { border-color: #dfb785; background: #fff5e9; }
-    .feedback { min-height: 32px; margin: 15px 0 0; color: var(--green-dark); font-weight: 750; }
     .panel-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
-    .talk-actions { display: grid; justify-items: center; gap: 14px; margin-top: 22px; }
-    .quiet-card {
-      width: min(100%, 430px);
-      padding: 19px;
-      border: 1px solid #e4e0f6;
-      border-radius: 17px;
-      background: #f8f6ff;
-      text-align: center;
-    }
-    .quiet-card p { margin-bottom: 12px; color: #595774; }
-    .answer-cue { margin: 13px 0 0; color: var(--green-dark); font-weight: 750; }
     .turn-settings { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; margin: 15px 0 23px; }
     .turn-settings .label { width: 100%; color: var(--muted); text-align: center; font-size: .9rem; font-weight: 700; }
     .pill-button {
@@ -355,6 +467,10 @@
     @media (max-width: 600px) {
       .shell { width: min(100% - 28px, 520px); }
       .topbar { min-height: 65px; }
+      .top-actions { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 7px; }
+      .voice-controls { flex-wrap: wrap; }
+      .voice-controls .button { padding-inline: 9px; }
+      .voice-status { flex-basis: 100%; }
       main { padding-top: 22px; }
       .welcome { grid-template-columns: 1fr; gap: 4px; padding: 27px 22px; border-radius: 23px; }
       .welcome-art { position: absolute; top: 16px; right: 6px; min-height: 0; opacity: .24; font-size: 5rem; }
@@ -374,8 +490,6 @@
       .game-grid { grid-template-columns: 1fr; }
       .game-choice { min-height: 78px; display: flex; align-items: center; justify-content: center; gap: 12px; }
       .game-choice span { margin: 0; }
-      .choice-grid { gap: 9px; }
-      .choice { min-height: 56px; padding: 11px; }
       .quiet-pill { padding: 7px 10px; font-size: .8rem; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -391,6 +505,11 @@
         <span>Little Steps</span>
       </a>
       <div class="top-actions">
+        <div class="voice-controls">
+          <button class="button secondary" id="read-aloud" type="button">🔊 Read aloud</button>
+          <button class="button secondary" id="stop-reading" type="button" hidden>⏹ Stop voice</button>
+        </div>
+        <span class="voice-status" id="voice-status" aria-live="polite"></span>
         <span class="quiet-pill" aria-label="Go at your own pace">💚 Your pace</span>
         <span class="star-count" aria-live="polite" aria-atomic="true">⭐ <span id="star-count">0</span></span>
       </div>
@@ -407,31 +526,65 @@
         comprehension: { title: "Comprehension", icon: "🧭", description: "Explore “where is it?” picture prompts and position words." },
         turns: { title: "Taking turns", icon: "🤝", description: "Try a playful back-and-forth with someone you trust." }
       };
-      const questions = [
-        { a: 2, b: 3 }, { a: 5, b: 2 }, { a: 10, b: 4 }, { a: 3, b: 4 },
-        { a: 2, b: 6 }, { a: 5, b: 5 }, { a: 4, b: 3 }, { a: 10, b: 2 }
-      ];
-      const scenes = [
-        { picture: ["🐱", "🪑"], position: "under", question: "Where is the cat?", answer: "under the chair", choices: ["under the chair", "on the chair", "beside the chair"] },
-        { picture: ["🐻", "📦"], position: "in", question: "Where is the bear?", answer: "in the box", choices: ["behind the box", "in the box", "on the box"] },
-        { picture: ["🐦", "🌳"], position: "on", question: "Where is the bird?", answer: "on the tree", choices: ["under the tree", "in the nest", "on the tree"] },
-        { picture: ["⚽", "🪑"], position: "beside", question: "Where is the ball?", answer: "beside the chair", choices: ["beside the chair", "on the chair", "under the chair"] },
-        { picture: ["🐰", "🧺"], position: "behind", question: "Where is the rabbit?", answer: "behind the basket", choices: ["in the basket", "behind the basket", "beside the basket"] },
-        { picture: ["🧸", "🛏️"], position: "on", question: "Where is the teddy?", answer: "on the bed", choices: ["under the bed", "on the bed", "beside the bed"] }
-      ];
-      const talkPrompts = [
-        { question: "What name do you like to be called?", key: "name", fallback: "your name" },
-        { question: "What is something you enjoy doing?", key: "favorite", fallback: "something you enjoy" },
-        { question: "What is a food you like?", key: "food", fallback: "a food you like" },
-        { question: "Who is someone you like spending time with?", key: "person", fallback: "someone special to you" },
-        { question: "What makes you feel happy or calm?", key: "calm", fallback: "something that feels good" }
-      ];
       const turnGames = [
         { icon: "⚽", title: "Roll a ball", detail: "Roll it, pass it, or watch it go." },
         { icon: "🧱", title: "Build together", detail: "Add one block each, or just watch." },
         { icon: "🎨", title: "Draw together", detail: "Take turns adding a mark or a color." }
       ];
+      const mathChapterDefs = [
+        { id: "two", number: 2, word: "One", title: "The 2 Times Table", subtitle: "Counting in pairs", icon: "✌️", tint: 1 },
+        { id: "five", number: 5, word: "Two", title: "The 5 Times Table", subtitle: "Counting hands and stars", icon: "🖐️", tint: 2 },
+        { id: "ten", number: 10, word: "Three", title: "The 10 Times Table", subtitle: "Counting in big tens", icon: "🔟", tint: 3 }
+      ];
+      const talkChapterDefs = [
+        { id: "objects", word: "One", title: "What is this?", subtitle: "Naming things", icon: "🍎", tint: 1 },
+        { id: "about-me", word: "Two", title: "All About Me", subtitle: "Name, age, favourites", icon: "🙂", tint: 2 },
+        { id: "choices", word: "Three", title: "You Choose!", subtitle: "Two choices, one answer", icon: "🥤", tint: 3 },
+        { id: "actions", word: "Four", title: "What is happening?", subtitle: "Actions and feelings", icon: "🏃", tint: 4 },
+        { id: "conversations", word: "Five", title: "Real Conversations", subtitle: "Sentence starters and turns", icon: "☀️", tint: 5 }
+      ];
+      const objectCards = [
+        ["🍎", "What is this?", "It is an apple."], ["🐶", "What is this?", "It is a dog."],
+        ["⚽", "What is this?", "It is a ball."], ["🐱", "What is this?", "It is a cat."],
+        ["🥤", "What is this?", "It is a cup."], ["☀️", "What is this?", "It is the sun."],
+        ["🚗", "What is this?", "It is a car."], ["🏠", "What is this?", "It is a house."],
+        ["📖", "What is this?", "It is a book."]
+      ];
+      const choiceCards = [
+        { icons: ["🍎", "🍌"], question: "Would you like an apple or a banana?", answer: "I would like the ______.", choices: ["apple", "banana"] },
+        { icons: ["🥛", "🧃"], question: "Would you like milk or juice?", answer: "I would like ______.", choices: ["milk", "juice"] },
+        { icons: ["⚽", "🚗"], question: "Would you like the ball or the car?", answer: "I would like the ______.", choices: ["ball", "car"] },
+        { icons: ["📖", "🧱"], question: "Would you like the book or the blocks?", answer: "I would like the ______.", choices: ["book", "blocks"] },
+        { icons: ["🦘", "📚"], question: "Would you like to jump or read?", answer: "I would like to ______.", choices: ["jump", "read"] }
+      ];
+      const actionCards = [
+        { icon: "🏃", question: "What is happening?", answer: "They are r______.", full: "They are running." },
+        { icon: "😴", question: "What is happening?", answer: "They are s______.", full: "They are sleeping." },
+        { icon: "🍎", question: "What is happening?", answer: "They are e______.", full: "They are eating." },
+        { icon: "📖", question: "What is happening?", answer: "They are r______.", full: "They are reading." },
+        { icon: "😊", question: "How might this person feel?", answer: "They feel h______.", full: "They feel happy." },
+        { icon: "😢", question: "How might this person feel?", answer: "They feel s______.", full: "They feel sad." },
+        { icon: "🙂 😟 😠 😴", question: "How do you feel today?", answer: "Today I feel ______." }
+      ];
+      const conversationCards = [
+        { icon: "☀️", question: "How was your day?", answer: "My day was ______.", starter: "good · fun · okay · hard" },
+        { icon: "⚽", question: "What did you play today?", answer: "I played ______." },
+        { icon: "👨‍👩‍👧", question: "Who did you spend time with?", answer: "I spent time with ______." },
+        { icon: "🎨", question: "What would you like to do now?", answer: "I would like to ______." },
+        { icon: "💛", question: "How are you feeling today?", answer: "I feel ______.", turn: "Now you can ask your partner how they feel." },
+        { icon: "🧱", question: "What is a game you enjoy?", answer: "A game I enjoy is ______.", turn: "Now invite your partner to answer too." }
+      ];
+      const positionChapterDefs = [
+        { id: "on", word: "One", title: "On", subtitle: "On top of things", icon: "⬆️", relation: "on", tint: 1, items: [["⚽", "ball", "table", "under"], ["🍎", "apple", "table", "under"], ["🥤", "cup", "table", "under"], ["⭐", "star", "box", "in"], ["📖", "book", "box", "beside"]] },
+        { id: "under", word: "Two", title: "Under", subtitle: "Down below things", icon: "⬇️", relation: "under", tint: 2, items: [["⚽", "ball", "table", "on"], ["🍎", "apple", "table", "on"], ["🥤", "cup", "table", "on"], ["⭐", "star", "table", "on"], ["📖", "book", "table", "on"]] },
+        { id: "in", word: "Three", title: "In", subtitle: "Inside things", icon: "📦", relation: "in", tint: 3, items: [["⚽", "ball", "box", "on"], ["🍎", "apple", "box", "beside"], ["⭐", "star", "box", "on"], ["🥤", "cup", "box", "behind"], ["📖", "book", "box", "on"]] },
+        { id: "beside", word: "Four", title: "Beside", subtitle: "Right beside things", icon: "↔️", relation: "beside", tint: 4, items: [["⚽", "ball", "box", "in"], ["🍎", "apple", "table", "on"], ["🥤", "cup", "box", "in"], ["⭐", "star", "box", "on"], ["📖", "book", "table", "under"]] },
+        { id: "behind", word: "Five", title: "Behind", subtitle: "Hiding at the back", icon: "🙈", relation: "behind", tint: 5, items: [["⚽", "ball", "box", "in"], ["🍎", "apple", "box", "beside"], ["⭐", "star", "box", "on"], ["🥤", "cup", "box", "in"], ["📖", "book", "box", "beside"]] }
+      ];
       const waitLevels = [0, 3, 5, 8];
+      let availableVoices = typeof window !== "undefined" && "speechSynthesis" in window
+        ? window.speechSynthesis.getVoices().filter(voice => voice.lang.toLowerCase().startsWith("en"))
+        : [];
       const state = {
         name: "",
         stars: 0,
@@ -439,8 +592,6 @@
         activity: null,
         round: 0,
         score: 0,
-        selected: null,
-        lastCorrect: false,
         hintVisible: false,
         completed: false,
         waitLevel: 1,
@@ -448,14 +599,214 @@
         turnIndex: 0,
         timer: null,
         remaining: 0,
-        profile: { favorite: "", food: "", person: "", calm: "" }
+        chapter: null,
+        chapterIndex: 0,
+        sessionCards: [],
+        sessionOwn: 0,
+        sessionAsked: 0,
+        missedCards: [],
+        retrying: false,
+        phase: "ask",
+        pauseSeconds: 5,
+        chapterStats: {},
+        nightMode: false,
+        voiceSettings: { voiceURI: "", rate: 0.88, pitch: 1.03 },
+        profile: { age: "", city: "", food: "", animal: "", colour: "", family: "" }
       };
       const app = document.getElementById("app");
       const starCount = document.getElementById("star-count");
+      const readAloudButton = document.getElementById("read-aloud");
+      const stopReadingButton = document.getElementById("stop-reading");
+      const voiceStatus = document.getElementById("voice-status");
+      let voiceRequest = 0;
       const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[char]);
       const currentActivity = () => activities[state.activity];
+
+      function getChapters() {
+        if (state.activity === "math") {
+          return mathChapterDefs.map(definition => ({
+            ...definition,
+            cards: Array.from({ length: 12 }, (_, index) => {
+              const multiplier = index + 1;
+              return {
+                id: `${definition.id}-${multiplier}`,
+                a: definition.number,
+                b: multiplier,
+                answer: definition.number * multiplier,
+                question: `${definition.number} × ${multiplier} = ?`,
+                answerText: `${definition.number} × ${multiplier} = ${definition.number * multiplier}`,
+                answerWords: `${definition.number} times ${multiplier} is ${definition.number * multiplier}.`
+              };
+            })
+          }));
+        }
+        if (state.activity === "talk") {
+          const profileAnswer = (key, prefix, suffix = "") => {
+            const value = key === "name" ? state.name : state.profile[key];
+            const answer = value ? `${prefix}${value}${suffix}` : `${prefix}________${suffix}`;
+            return { answer, full: value ? answer : "" };
+          };
+          return talkChapterDefs.map(definition => {
+            let cards = [];
+            if (definition.id === "objects") {
+              cards = objectCards.map(([icon, question, answer], index) => ({ id: `${definition.id}-${index}`, icon, question, answer }));
+            } else if (definition.id === "about-me") {
+              cards = [
+                { id: "about-name", icon: "🙂", question: "What name do you like to be called?", ...profileAnswer("name", "My name is ", ".") },
+                { id: "about-age", icon: "🔢", question: "How old are you?", ...profileAnswer("age", "I am ", " years old.") },
+                { id: "about-city", icon: "🏠", question: "Where do you live?", ...profileAnswer("city", "I live in ") },
+                { id: "about-food", icon: "🍎", question: "What food do you enjoy?", ...profileAnswer("food", "I like ") },
+                { id: "about-animal", icon: "🐶", question: "What is an animal you like?", ...profileAnswer("animal", "An animal I like is ") },
+                { id: "about-colour", icon: "🌈", question: "What is a colour you like?", ...profileAnswer("colour", "A colour I like is ") },
+                { id: "about-family", icon: "👨‍👩‍👧", question: "Who is in your family?", ...profileAnswer("family", "In my family there is ") }
+              ];
+            } else if (definition.id === "choices") {
+              cards = choiceCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
+            } else if (definition.id === "actions") {
+              cards = actionCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
+            } else {
+              cards = conversationCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
+            }
+            return { ...definition, cards };
+          });
+        }
+        if (state.activity === "comprehension") {
+          return positionChapterDefs.map(definition => ({
+            ...definition,
+            cards: definition.items.map(([icon, noun, container, distractor], index) => ({
+              id: `${definition.id}-${index}`,
+              icon,
+              noun,
+              container,
+              relation: definition.relation,
+              distractor,
+              question: `Is the ${noun} ${definition.relation} the ${container}, or ${distractor} the ${container}?`,
+              answer: `The ${noun} is ${definition.relation} the ${container}.`,
+              scene: { icon, noun, container, relation: definition.relation }
+            }))
+          }));
+        }
+        return [];
+      }
+
+      function getChapterStat(chapter) {
+        return state.chapterStats[`${state.activity}-${chapter.id}`] || { attempts: 0, own: 0 };
+      }
+
+      function voiceOptionsMarkup() {
+        const voices = availableVoices.map(voice => `
+          <option value="${escapeHTML(voice.voiceURI)}" ${state.voiceSettings.voiceURI === voice.voiceURI ? "selected" : ""}>
+            ${escapeHTML(voice.name)} (${escapeHTML(voice.lang)})
+          </option>
+        `).join("");
+        return `<option value="">Browser default</option>${voices}`;
+      }
+
+      function getQuestionNarration() {
+        const card = state.sessionCards[state.round];
+        if (!card) return "";
+        const prefix = `${state.name}, `;
+        if (state.activity === "math") {
+          if (state.phase === "answer") return `${prefix}${card.answerWords} Count the groups if you would like to check.`;
+          return `${prefix}what is ${card.a} times ${card.b}? There are ${card.b} groups of ${card.a} circles.`;
+        }
+        if (state.phase === "answer") {
+          const answer = state.hintVisible && card.full ? card.full : card.answer;
+          return `${prefix}${String(answer).replace(/_+/g, "your answer")}${card.starter ? ` Some ideas are ${card.starter.replaceAll("·", ", ")}.` : ""}${card.turn ? ` ${card.turn}` : ""}`;
+        }
+        return `${prefix}${card.question}`;
+      }
+
+      function getNarration() {
+        if (state.screen === "welcome") {
+          return "Welcome to Little Steps. Tell me your name to get started, then press Come on in.";
+        }
+        if (state.screen === "home") {
+          return `Hi, ${state.name}! Choose an activity: Times tables, Talk with me, Comprehension, or Taking turns. You can pause, ask for help, answer in your own way, or skip a question.`;
+        }
+        if (state.screen === "chapters") {
+          const chapters = getChapters();
+          return `${state.name}, ${activities[state.activity].title}. Choose a chapter. ${chapters.map(chapter => `${chapter.title}, ${chapter.cards.length} pages`).join(". ")}. You can go back whenever you like.`;
+        }
+        if (state.screen === "session") {
+          const card = state.sessionCards[state.round];
+          if (!card) return `${state.name}, your story is finished.`;
+          if (state.phase === "pause") return `${state.name}, quiet thinking time. Take the time you need. Tap “I’m ready” whenever you want to see the answer.`;
+          if (state.phase === "answer") return `${getQuestionNarration()} You can try this page again, or choose how it went.`;
+          const nextStep = state.activity === "math" ? "I’ll work it out" : state.activity === "talk" ? "Quiet lips, wait" : "Look and think";
+          return `Page ${state.round + 1} of ${state.sessionCards.length}. ${getQuestionNarration()} Tap “Read it to me” to hear it again. When you are ready, choose “${nextStep}”.`;
+        }
+        if (state.screen === "steps") {
+          return `${state.name}, your talking steps: listen to the question, keep your lips quiet, think about your answer, then answer in your own way.`;
+        }
+        if (state.screen === "chart") {
+          return `${state.name}, this is your star chart. Stars show the answers you shared in your own way.`;
+        }
+        if (state.completed) {
+          return `All done for now, ${state.name}. ${state.activity === "turns" ? "You made space for each other. Taking turns can look different for everyone." : state.activity === "talk" ? "Every answer, shared answer, and pause was part of your practice." : "You kept exploring, one question at a time."} You earned ${state.score} ${state.score === 1 ? "star" : "stars"}.`;
+        }
+        if (state.activity === "turns") {
+          if (state.turnGame === null) {
+            return `Taking turns. Choose a comfortable quiet pause, then choose a game: ${turnGames.map(game => game.title).join(", ")}. Watching, pointing, and taking a break are okay.`;
+          }
+          const childTurn = state.turnIndex % 2 === 0;
+          const game = turnGames[state.turnGame];
+          return `${game.title}. Turn ${Math.floor(state.turnIndex / 2) + 1} of 3. ${childTurn ? `${state.name}, it's your turn. Choose one small thing to do, point to an idea, or watch. When you feel done, pass the turn.` : `It's your partner's turn. Grown-up, follow ${state.name}'s lead, take a small turn, and leave space for them to respond.`} The quiet pause is ${waitLevels[state.waitLevel] === 0 ? "off" : `${waitLevels[state.waitLevel]} seconds`}. You can ask for more time or finish when you're ready.`;
+        }
+        return "";
+      }
+
+      function stopSpeaking() {
+        voiceRequest += 1;
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopReadingButton.hidden = true;
+      }
+
+      function speak(text) {
+        if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+          voiceStatus.textContent = "Voice reading isn't available in this browser.";
+          return;
+        }
+        const request = ++voiceRequest;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const selectedVoice = availableVoices.find(voice => voice.voiceURI === state.voiceSettings.voiceURI);
+        utterance.lang = selectedVoice?.lang || "en-US";
+        utterance.rate = Number(state.voiceSettings.rate);
+        utterance.pitch = Number(state.voiceSettings.pitch);
+        if (selectedVoice) utterance.voice = selectedVoice;
+        utterance.onstart = () => {
+          if (request === voiceRequest) {
+            voiceStatus.textContent = "";
+            stopReadingButton.hidden = false;
+          }
+        };
+        utterance.onend = () => {
+          if (request === voiceRequest) stopReadingButton.hidden = true;
+        };
+        utterance.onerror = event => {
+          if (request !== voiceRequest || event.error === "canceled" || event.error === "interrupted") return;
+          stopReadingButton.hidden = true;
+          voiceStatus.textContent = "Voice couldn't play. Tap Read aloud to try again.";
+        };
+        window.speechSynthesis.speak(utterance);
+      }
+
+      readAloudButton.addEventListener("click", () => speak(getNarration()));
+      stopReadingButton.addEventListener("click", stopSpeaking);
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.addEventListener("voiceschanged", () => {
+          availableVoices = window.speechSynthesis.getVoices().filter(voice => voice.lang && voice.lang.toLowerCase().startsWith("en"));
+          const voiceSelect = app.querySelector('[name="voiceURI"]');
+          if (voiceSelect) {
+            const selectedVoice = state.voiceSettings.voiceURI;
+            voiceSelect.innerHTML = voiceOptionsMarkup();
+            voiceSelect.value = selectedVoice;
+          }
+        });
+      }
 
       function stopTimer() {
         if (state.timer !== null) {
@@ -464,20 +815,98 @@
         }
       }
 
+      function startStoryChapter(chapterIndex, cardsOverride) {
+        const chapters = getChapters();
+        const chapter = chapters[chapterIndex];
+        if (!chapter) return;
+        state.chapter = chapter;
+        state.chapterIndex = chapterIndex;
+        state.sessionCards = cardsOverride || chapter.cards;
+        state.sessionOwn = 0;
+        state.sessionAsked = 0;
+        state.missedCards = [];
+        state.retrying = Boolean(cardsOverride);
+        state.round = 0;
+        state.phase = "ask";
+        state.hintVisible = false;
+        state.completed = false;
+        state.screen = "session";
+        render();
+      }
+
+      function markStoryAnswer(own) {
+        const card = state.sessionCards[state.round];
+        if (!card) return;
+        state.sessionAsked += 1;
+        const chapterKey = `${state.activity}-${state.chapter.id}`;
+        const stats = state.chapterStats[chapterKey] || { attempts: 0, own: 0 };
+        stats.attempts += 1;
+        if (own) {
+          state.sessionOwn += 1;
+          state.stars += 1;
+          stats.own += 1;
+        } else if (!state.missedCards.some(missed => missed.id === card.id)) {
+          state.missedCards.push(card);
+        }
+        state.chapterStats[chapterKey] = stats;
+        if (state.round + 1 >= state.sessionCards.length) {
+          state.score = state.sessionOwn;
+          state.completed = true;
+          state.screen = "summary";
+        } else {
+          state.round += 1;
+          state.phase = "ask";
+          state.hintVisible = false;
+        }
+        render();
+      }
+
+      function startStoryPauseCountdown() {
+        const duration = state.pauseSeconds;
+        state.remaining = duration;
+        if (duration <= 0) {
+          state.phase = "answer";
+          render();
+          return;
+        }
+        const caption = document.getElementById("wait-caption");
+        const ring = document.getElementById("phase-ring");
+        state.timer = window.setInterval(() => {
+          state.remaining = Math.max(0, state.remaining - 1);
+          if (caption) caption.textContent = state.remaining > 0
+            ? `Quiet thinking time · ${state.remaining} seconds`
+            : "Ready whenever you are.";
+          if (ring) ring.style.setProperty("--ring-progress", `${Math.round(((duration - state.remaining) / duration) * 360)}deg`);
+          if (state.remaining === 0) {
+            stopTimer();
+            state.phase = "answer";
+            render();
+          }
+        }, 1000);
+      }
+
       function render() {
         stopTimer();
         starCount.textContent = String(state.stars);
+        document.body.classList.toggle("night-theme", state.nightMode);
         if (state.screen === "welcome") app.innerHTML = renderWelcome();
         else if (state.screen === "home") app.innerHTML = renderHome();
+        else if (state.screen === "chapters") app.innerHTML = renderChapterList();
+        else if (state.screen === "session") app.innerHTML = renderStorySession();
+        else if (state.screen === "summary") app.innerHTML = renderCompletion();
+        else if (state.screen === "chart") app.innerHTML = renderChart();
+        else if (state.screen === "steps") app.innerHTML = renderSteps();
         else {
           if (state.activity === "turns" && state.turnGame !== null && state.turnIndex < 6) {
             state.remaining = waitLevels[state.waitLevel];
           }
           app.innerHTML = renderActivity();
         }
+        if (state.screen === "session" && state.phase === "pause") startStoryPauseCountdown();
         if (state.screen === "activity" && state.activity === "turns" && state.turnGame !== null && state.turnIndex < 6) {
           startWaitTimer();
         }
+        speak(getNarration());
       }
 
       function renderWelcome() {
@@ -508,6 +937,12 @@
             <span class="card-arrow" aria-hidden="true">↗</span>
           </button>
         `).join("");
+        const badges = [
+          { at: 5, icon: "🌱", label: "First 5" },
+          { at: 15, icon: "🌟", label: "Shining 15" },
+          { at: 30, icon: "🎈", label: "Big 30" },
+          { at: 60, icon: "🏆", label: "Super 60" }
+        ].map(badge => `<div class="badge ${state.stars >= badge.at ? "earned" : ""}" title="${badge.at} own answers"><span>${badge.icon}</span>${badge.label}</div>`).join("");
         return `
           <section class="welcome" aria-labelledby="welcome-title">
             <div>
@@ -521,26 +956,239 @@
             <div><h2>Choose your next little adventure</h2><p>There is no set order. Pick what feels good.</p></div>
           </div>
           <section class="activity-grid" aria-label="Learning activities">${cards}</section>
+          <div class="badge-row" aria-label="Learning milestones">${badges}</div>
+          <div class="panel-actions">
+            <button class="button secondary" type="button" data-action="steps">🗣️ Talking steps</button>
+            <button class="button secondary" type="button" data-action="chart">⭐ Star chart</button>
+            <button class="button secondary" type="button" data-action="night-mode">${state.nightMode ? "☀️ Day mode" : "🌙 Evening mode"}</button>
+          </div>
           <p class="gentle-note"><span aria-hidden="true">💚</span><span><strong>You are in charge.</strong> It is okay to take a break, ask for help, answer by pointing, or skip a question.</span></p>
           <details class="parent-setup">
-            <summary>Grown-up corner · personalize talking prompts</summary>
+            <summary>Grown-up corner · personalize the story</summary>
             <form data-form="profile">
-              <label class="field">Something ${escapeHTML(state.name)} enjoys<input name="favorite" maxlength="60" value="${escapeHTML(state.profile.favorite)}" placeholder="e.g. drawing"></label>
-              <label class="field">A food they like<input name="food" maxlength="60" value="${escapeHTML(state.profile.food)}" placeholder="e.g. mango"></label>
-              <label class="field">Someone they like spending time with<input name="person" maxlength="60" value="${escapeHTML(state.profile.person)}" placeholder="e.g. Auntie"></label>
-              <label class="field">Something that feels happy or calm<input name="calm" maxlength="60" value="${escapeHTML(state.profile.calm)}" placeholder="e.g. listening to music"></label>
-              <p class="field-help">These optional hints appear only on this device while the page is open. An adult can read prompts aloud; answers are never recorded.</p>
+              <label class="field">Child’s name<input name="name" maxlength="32" value="${escapeHTML(state.name)}" placeholder="Name"></label>
+              <label class="field">Age<input name="age" maxlength="3" value="${escapeHTML(state.profile.age)}" placeholder="Age"></label>
+              <label class="field">Town or city<input name="city" maxlength="60" value="${escapeHTML(state.profile.city)}" placeholder="e.g. Kampala"></label>
+              <label class="field">Favourite food<input name="food" maxlength="60" value="${escapeHTML(state.profile.food)}" placeholder="e.g. chips"></label>
+              <label class="field">Favourite animal<input name="animal" maxlength="60" value="${escapeHTML(state.profile.animal)}" placeholder="e.g. dogs"></label>
+              <label class="field">Favourite colour<input name="colour" maxlength="60" value="${escapeHTML(state.profile.colour)}" placeholder="e.g. blue"></label>
+              <label class="field">Who is in the family?<input name="family" maxlength="100" value="${escapeHTML(state.profile.family)}" placeholder="e.g. Mum, Dad and me"></label>
+              <p class="field-help">These details personalize the “All About Me” pages. They stay in memory while this page is open. Answers are never recorded.</p>
               <button class="button soft" type="submit">Save these hints</button>
+            </form>
+          </details>
+          <details class="parent-setup">
+            <summary>Personalise speech · voice and pace</summary>
+            <form data-form="voice-settings">
+              <label class="field">Voice
+                <select class="field-input" name="voiceURI">${voiceOptionsMarkup()}</select>
+              </label>
+              <div class="settings-row">
+                <label class="field">Speaking speed
+                  <select class="field-input" name="rate">
+                    <option value="0.75" ${state.voiceSettings.rate === 0.75 ? "selected" : ""}>Slow</option>
+                    <option value="0.88" ${state.voiceSettings.rate === 0.88 ? "selected" : ""}>Gentle</option>
+                    <option value="1" ${state.voiceSettings.rate === 1 ? "selected" : ""}>Steady</option>
+                  </select>
+                </label>
+                <label class="field">Voice pitch
+                  <select class="field-input" name="pitch">
+                    <option value="0.85" ${state.voiceSettings.pitch === 0.85 ? "selected" : ""}>Lower</option>
+                    <option value="1.03" ${state.voiceSettings.pitch === 1.03 ? "selected" : ""}>Natural</option>
+                    <option value="1.2" ${state.voiceSettings.pitch === 1.2 ? "selected" : ""}>Higher</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">Thinking time
+                <select class="field-input" name="pauseSeconds">
+                  ${[3, 5, 8, 10].map(seconds => `<option value="${seconds}" ${state.pauseSeconds === seconds ? "selected" : ""}>${seconds} seconds</option>`).join("")}
+                </select>
+              </label>
+              <p class="field-help">Voice options depend on what is installed in this browser. You can stop speech at any time with the Stop voice button.</p>
+              <button class="button soft" type="submit">Save voice and pause</button>
             </form>
           </details>
         `;
       }
 
+      function renderChapterList() {
+        const chapters = getChapters();
+        const chapterCards = chapters.map((chapter, index) => {
+          const stats = state.chapterStats[`${state.activity}-${chapter.id}`] || { attempts: 0, own: 0 };
+          return `
+            <button class="chapter-card" type="button" data-action="select-chapter" data-chapter-index="${index}" style="background:var(--tint${chapter.tint});color:var(--deep${chapter.tint})">
+              <span class="chapter-icon" aria-hidden="true">${chapter.icon}</span>
+              <span class="chapter-copy">
+                <span class="chapter-number">Chapter ${escapeHTML(chapter.word)}</span>
+                <h3 class="chapter-name">${escapeHTML(chapter.title)}</h3>
+                <span class="chapter-detail">${chapter.cards.length} pages · ${escapeHTML(chapter.subtitle)}</span>
+              </span>
+              <span class="chapter-stars" aria-label="${stats.own} own-answer stars">⭐ ${stats.own}</span>
+            </button>
+          `;
+        }).join("");
+        return `
+          <section class="chapter-view">
+            <div class="activity-topline">
+              <button class="back-button" type="button" data-action="home">← All activities</button>
+              <span class="star-count">⭐ ${state.stars}</span>
+            </div>
+            <header class="book-cover">
+              <p class="eyebrow">${escapeHTML(activities[state.activity].title)}</p>
+              <h1>${escapeHTML(state.name)}, choose a chapter</h1>
+              <p>Pick up where you like. You can pause or come back at any time.</p>
+            </header>
+            <section class="chapter-list" aria-label="${escapeHTML(activities[state.activity].title)} chapters">${chapterCards}</section>
+          </section>
+        `;
+      }
+
+      function renderCountGroups(card) {
+        const columns = Math.min(card.b, 6);
+        const colors = ["#ef806b", "#56a99b", "#e7b44d", "#8d79b0", "#6c9ac1", "#d56f86"];
+        const groups = Array.from({ length: card.b }, (_, group) => `
+          <span class="dot-group" style="--dot-color:${colors[group % colors.length]}" aria-hidden="true">
+            ${Array.from({ length: card.a }, () => `<span class="counting-dot"></span>`).join("")}
+          </span>
+        `).join("");
+        return `<div class="story-visual" role="img" aria-label="${card.b} groups of ${card.a} counting circles"><span class="dot-groups" style="--groups-per-row:${columns}">${groups}</span></div>`;
+      }
+
+      function renderPositionScene(card) {
+        const { icon, relation, container } = card.scene;
+        const object = `<text x="120" y="106" text-anchor="middle" font-size="46" dominant-baseline="middle">${icon}</text>`;
+        const ground = `<ellipse cx="120" cy="151" rx="90" ry="7" fill="#4a4059" opacity=".1"/>`;
+        const table = `<rect x="55" y="88" width="130" height="10" rx="5" fill="#d19a66"/><rect x="66" y="98" width="9" height="46" rx="4" fill="#b8834f"/><rect x="165" y="98" width="9" height="46" rx="4" fill="#b8834f"/>`;
+        const boxBack = `<rect x="76" y="75" width="88" height="62" rx="7" fill="#e9c89f"/>`;
+        const boxFront = `<path d="M76 90 L60 72 M164 90 L180 72 M76 91 H164 V137 H76 Z" fill="#d9af7e" stroke="#c79b6a" stroke-width="4" stroke-linejoin="round"/>`;
+        let scene = ground;
+        if (container === "table") {
+          if (relation === "on") scene += `${table}<text x="120" y="68" text-anchor="middle" font-size="44">${icon}</text>`;
+          else if (relation === "under") scene += `${table}<text x="120" y="132" text-anchor="middle" font-size="42">${icon}</text>`;
+          else if (relation === "beside") scene += `${table}<text x="30" y="137" text-anchor="middle" font-size="42">${icon}</text>`;
+          else if (relation === "behind") scene += `<text x="120" y="82" text-anchor="middle" font-size="42">${icon}</text>${table}`;
+          else scene += `${table}<text x="120" y="55" text-anchor="middle" font-size="42">${icon}</text>`;
+        } else if (relation === "in") {
+          scene += `${boxBack}<text x="120" y="107" text-anchor="middle" font-size="38">${icon}</text>${boxFront}`;
+        } else if (relation === "on") {
+          scene += `${boxBack}${boxFront}<text x="120" y="60" text-anchor="middle" font-size="42">${icon}</text>`;
+        } else if (relation === "beside") {
+          scene += `${boxBack}${boxFront}<text x="35" y="126" text-anchor="middle" font-size="42">${icon}</text>`;
+        } else if (relation === "behind") {
+          scene += `<text x="120" y="102" text-anchor="middle" font-size="42">${icon}</text>${boxBack}${boxFront}`;
+        } else {
+          scene += `${boxBack}${boxFront}<text x="120" y="150" text-anchor="middle" font-size="42">${icon}</text>`;
+        }
+        return `<div class="story-visual" role="img" aria-label="Picture of ${escapeHTML(card.noun)} ${escapeHTML(relation)} a ${escapeHTML(container)}"><svg viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${scene}</svg></div>`;
+      }
+
+      function renderStorySession() {
+        const card = state.sessionCards[state.round];
+        if (!card || !state.chapter) return "";
+        const isMath = state.activity === "math";
+        const isComprehension = state.activity === "comprehension";
+        const color = `var(--deep${state.chapter.tint})`;
+        const figure = isMath
+          ? renderCountGroups(card)
+          : isComprehension
+            ? renderPositionScene(card)
+            : `<div class="story-visual" role="img" aria-label="${escapeHTML(card.question)}">${(card.icons || [card.icon]).map(icon => `<span>${escapeHTML(icon)}</span>`).join("")}</div>`;
+        const answerText = state.phase === "answer"
+          ? isMath
+            ? card.answerText
+            : state.hintVisible && card.full ? card.full : card.answer
+          : "";
+        const answerNote = state.phase === "answer"
+          ? [card.answerWords, card.starter ? `Ideas: ${card.starter}` : "", card.turn ? `↪ ${card.turn}` : ""].filter(Boolean).join(" · ")
+          : "";
+        const phasePanel = state.phase === "pause"
+          ? `<div class="story-phase">
+              <div class="phase-ring" id="phase-ring" style="--ring-color:${color};--ring-progress:0deg" role="img" aria-label="Quiet thinking time"><span>${state.activity === "talk" ? "🤫" : "?"}</span></div>
+              <p class="phase-caption" id="wait-caption">Quiet thinking time · ${state.remaining} seconds</p>
+            </div>`
+          : state.phase === "answer"
+            ? `<div class="story-phase">
+                <p class="story-answer">${escapeHTML(answerText)}</p>
+                ${answerNote ? `<p class="story-answer-note">${escapeHTML(answerNote)}</p>` : ""}
+                ${card.full && !state.hintVisible ? `<button class="button secondary" type="button" data-action="show-hint">Show the whole answer</button>` : ""}
+              </div>`
+            : "";
+        const footer = state.phase === "ask"
+          ? `<button class="button large" type="button" data-action="start-pause">${isMath ? "🤔 I’ll work it out!" : state.activity === "talk" ? "🤫 Quiet lips… wait!" : "👀 Look and think!"}</button>
+             <button class="button secondary" type="button" data-action="chapters">Take a break</button>`
+          : state.phase === "pause"
+            ? `<button class="button large" type="button" data-action="finish-pause">I’m ready for the answer</button>
+               <button class="button secondary" type="button" data-action="chapters">Take a break</button>`
+            : `<button class="button secondary" type="button" data-action="retry-card">↻ Try this page again</button>
+               <div class="answer-ratings">
+                 <button class="button" type="button" data-action="mark-own">${isMath ? "⭐ I got it right!" : "⭐ My own answer!"}</button>
+                 <button class="button secondary" type="button" data-action="mark-help">${isMath ? "Not yet" : "I had help"}</button>
+               </div>`;
+        return `
+          <section class="storybook-page" style="--page-tint:var(--tint${state.chapter.tint});--question-color:${color}">
+            <header class="story-header">
+              <button class="button secondary" type="button" data-action="chapters" aria-label="Back to chapters">‹</button>
+              <div class="story-title">
+                <p class="eyebrow">Chapter ${escapeHTML(state.chapter.word)}</p>
+                <h2>${escapeHTML(state.chapter.title)}</h2>
+              </div>
+              <span class="page-count">Page ${state.round + 1} of ${state.sessionCards.length}</span>
+            </header>
+            <div class="story-content">
+              ${figure}
+              <p class="story-question">${escapeHTML(card.question)}</p>
+              <button class="button secondary story-read" type="button" data-action="read-story">🔊 Read it to me</button>
+              ${phasePanel}
+            </div>
+            <footer class="story-footer">${footer}</footer>
+          </section>
+        `;
+      }
+
+      function renderChart() {
+        const sections = [
+          { key: "math", chapters: mathChapterDefs },
+          { key: "talk", chapters: talkChapterDefs },
+          { key: "comprehension", chapters: positionChapterDefs }
+        ].map(section => {
+          const rows = section.chapters.map(chapter => {
+            const stats = state.chapterStats[`${section.key}-${chapter.id}`] || { attempts: 0, own: 0 };
+            const attempts = stats.attempts ? `${stats.attempts} pages · ${stats.own} own answers` : "Not practised yet";
+            return `<div class="chart-row" style="background:var(--tint${chapter.tint})">
+              <span class="chapter-icon" aria-hidden="true">${chapter.icon}</span>
+              <div class="chapter-copy"><h3 class="chapter-name">${escapeHTML(chapter.title)}</h3><p>${attempts}</p></div>
+              <span class="chapter-stars">⭐ ${stats.own}</span>
+            </div>`;
+          }).join("");
+          return `<section><p class="eyebrow">${escapeHTML(activities[section.key].title)}</p><div class="chart-list">${rows}</div></section>`;
+        }).join("");
+        return `<section class="chapter-view">
+          <div class="activity-topline"><button class="back-button" type="button" data-action="home">← Home</button><span class="star-count">⭐ ${state.stars}</span></div>
+          <header class="section-heading"><div><h1>Star chart</h1><p>Stars celebrate answers shared in your own way.</p></div></header>
+          <div class="chart-list">${sections}</div>
+          <p class="gentle-note">Progress stays on this page visit. A star is a celebration, not a score to compare.</p>
+        </section>`;
+      }
+
+      function renderSteps() {
+        const steps = [
+          ["👂", "I listen to the question.", "Ears on."],
+          ["🤫", "I take a quiet pause.", "I can think for as long as I need."],
+          ["💭", "I think about my answer.", "My answer can be a word, a sign, a point, or a device."],
+          ["💬", "I share my answer.", "My way of communicating counts."]
+        ];
+        return `<section class="chapter-view">
+          <div class="activity-topline"><button class="back-button" type="button" data-action="home">← Home</button><span class="star-count">🗣️ Talking steps</span></div>
+          <header class="section-heading"><div><h1>My talking steps</h1><p>A friendly routine we can take at our own pace.</p></div></header>
+          <div class="talking-steps">${steps.map(([icon, text, hint]) => `<article class="talking-step"><span aria-hidden="true">${icon}</span><div><p>${text}</p><small>${hint}</small></div></article>`).join("")}</div>
+          <p class="gentle-note">Grown-ups: pause after asking a question. Accept speech, signs, gestures, AAC, shared answers, or no answer today. Never insist on eye contact.</p>
+          <div class="panel-actions"><button class="button large" type="button" data-action="open" data-activity="talk">Try a talking chapter</button></div>
+        </section>`;
+      }
+
       function renderActivity() {
         if (state.completed) return renderCompletion();
-        if (state.activity === "turns") return renderTurns();
-        if (state.activity === "talk") return renderTalk();
-        return renderQuestionActivity();
+        return renderTurns();
       }
 
       function renderShell(content, progress, label) {
@@ -557,84 +1205,6 @@
             <section class="activity-panel">${content}</section>
           </section>
         `;
-      }
-
-      function renderQuestionActivity() {
-        const isMath = state.activity === "math";
-        const total = isMath ? questions.length : scenes.length;
-        const round = state.round % total;
-        const question = isMath ? questions[round] : scenes[round];
-        const answer = isMath ? question.a * question.b : question.answer;
-        const choices = isMath ? mathChoices(answer, round) : question.choices;
-        const prompt = isMath ? `${question.a} × ${question.b} = ?` : question.question;
-        const illustration = isMath
-          ? `<div class="prompt-illustration" aria-hidden="true"><span>🧺</span><span>⭐</span></div>`
-          : `<div class="scene-picture" aria-hidden="true"><span class="scene-object">${question.picture[1]}</span><span class="scene-subject position-${question.position}">${question.picture[0]}</span></div>`;
-        const choiceMarkup = choices.map(choice => {
-          const text = String(choice);
-          const selected = state.selected !== null && text === String(state.selected);
-          const correct = state.selected !== null && text === String(answer);
-          const wrong = selected && !state.lastCorrect;
-          return `<button type="button" class="choice ${correct ? "correct" : ""} ${wrong ? "try-again" : ""}" data-action="answer" data-answer="${escapeHTML(text)}" ${state.lastCorrect ? "disabled" : ""}>${escapeHTML(text)}</button>`;
-        }).join("");
-        const feedback = state.selected === null ? "" : state.lastCorrect
-          ? "That’s it! ⭐ Nice work."
-          : "Good thinking. You can try another answer.";
-        const nextButton = state.lastCorrect
-          ? `<button class="button large" type="button" data-action="next">${state.round + 1 >= total ? "See my stars" : "Next one"} <span aria-hidden="true">→</span></button>`
-          : "";
-        const body = `
-          <p class="eyebrow">${isMath ? "Count with me" : "Look carefully"}</p>
-          <h1>${isMath ? "A little number puzzle" : "Where is it?"}</h1>
-          <p class="intro">${isMath ? "Take your time. Choose an answer when you are ready." : "Look at the little picture, then choose the words that fit."}</p>
-          <div class="prompt-box">
-            ${illustration}
-            <p class="prompt-text">${escapeHTML(prompt)}</p>
-          </div>
-          <div class="choice-grid" aria-label="Answer choices">${choiceMarkup}</div>
-          <p class="feedback" aria-live="polite">${feedback}</p>
-          <div class="panel-actions">${nextButton}<button class="button secondary" type="button" data-action="home">Take a break</button></div>
-        `;
-        return renderShell(body, state.round / total, `Question ${state.round + 1} of ${total}`);
-      }
-
-      function mathChoices(answer, seed) {
-        const offsets = [0, 2, -2, 4, -4, 1, -1, 3];
-        return [...new Set([answer, ...offsets.slice(1).map(offset => Math.max(0, answer + offset + (seed % 2)))])]
-          .slice(0, 4)
-          .sort((a, b) => ((a + seed) % 7) - ((b + seed) % 7));
-      }
-
-      function renderTalk() {
-        const index = state.round % talkPrompts.length;
-        const prompt = talkPrompts[index];
-        const answerHint = prompt.key === "name" ? state.name : state.profile[prompt.key];
-        const body = `
-          <p class="eyebrow">My talking steps</p>
-          <h1>A little chat together</h1>
-          <p class="intro">You can speak, sign, point, use a device, or pass. All ways of answering are welcome.</p>
-          <div class="prompt-box">
-            <div class="prompt-illustration" aria-hidden="true"><span>💬</span><span>🌱</span></div>
-            <p class="prompt-text">${escapeHTML(prompt.question)}</p>
-            <p class="prompt-help">A grown-up can ask this aloud, or you can read it together.</p>
-          </div>
-          <div class="talk-actions">
-            <div class="quiet-card">
-              <p><strong>Take a comfortable pause.</strong><br>There is no timer to beat.</p>
-              <button class="button soft" type="button" data-action="reveal">${state.hintVisible ? "Hide answer hint" : "Show a personal answer hint"}</button>
-              ${state.hintVisible ? `<p class="answer-cue" role="status">A possible answer: ${escapeHTML(answerHint || prompt.fallback)}</p>` : ""}
-            </div>
-            <p class="feedback" aria-live="polite">${state.selected === "own" ? "Your way of answering counts. ⭐" : state.selected === "help" ? "Thanks for sharing together. ⭐" : ""}</p>
-            <div class="panel-actions">
-              <button class="button ${state.selected === "own" ? "" : "secondary"}" type="button" data-action="talk-answer" data-kind="own">⭐ I answered my way</button>
-              <button class="button ${state.selected === "help" ? "" : "secondary"}" type="button" data-action="talk-answer" data-kind="help">🤝 We answered together</button>
-              <button class="button secondary" type="button" data-action="talk-answer" data-kind="pass">⏭ Pass for now</button>
-            </div>
-            ${state.selected ? `<button class="button large" type="button" data-action="next">${state.round + 1 >= talkPrompts.length ? "See my stars" : "Next chat"} <span aria-hidden="true">→</span></button>` : ""}
-            <button class="button secondary" type="button" data-action="home">Take a break</button>
-          </div>
-        `;
-        return renderShell(body, state.round / talkPrompts.length, `Chat ${state.round + 1} of ${talkPrompts.length}`);
       }
 
       function renderTurns() {
@@ -706,11 +1276,33 @@
       }
 
       function renderCompletion() {
+        if (state.activity !== "turns") {
+          const missedCount = state.missedCards.length;
+          return `
+            <section class="activity-view">
+              <div class="activity-topline">
+                <button class="back-button" type="button" data-action="chapters">← Chapters</button>
+                <span class="star-count">⭐ ${state.stars}</span>
+              </div>
+              <section class="activity-panel completion">
+                <span class="big-emoji" aria-hidden="true">${state.sessionOwn ? "🏆" : "🌱"}</span>
+                <p class="eyebrow">Chapter complete</p>
+                <h2>Lovely learning, ${escapeHTML(state.name)}!</h2>
+                <p>${state.sessionOwn} own ${state.sessionOwn === 1 ? "answer" : "answers"} out of ${state.sessionAsked}. A shared answer or a retry is part of learning too.</p>
+                <p class="completion-stars">⭐ ${state.sessionOwn} ${state.sessionOwn === 1 ? "star" : "stars"} earned</p>
+                ${missedCount ? `<p>${missedCount} ${missedCount === 1 ? "page is" : "pages are"} ready to practise again whenever you like.</p>` : `<p>You can come back to this chapter any time.</p>`}
+                <div class="panel-actions">
+                  ${missedCount ? `<button class="button large" type="button" data-action="retry-missed">↻ Try missed pages</button>` : ""}
+                  <button class="button ${missedCount ? "secondary" : "large"}" type="button" data-action="again">Read this chapter again</button>
+                  <button class="button secondary" type="button" data-action="chapters">Choose another chapter</button>
+                </div>
+              </section>
+            </section>
+          `;
+        }
         const scoreNote = state.activity === "turns"
           ? "You made space for each other. Taking turns can look different for everyone."
-          : state.activity === "talk"
-            ? "Every answer, shared answer, and pause was part of your practice."
-            : "You kept exploring, one question at a time.";
+          : "You kept exploring, one question at a time.";
         const body = `
           <div class="completion">
             <span class="big-emoji" aria-hidden="true">${state.activity === "turns" ? "🤝" : "🌟"}</span>
@@ -729,15 +1321,18 @@
 
       function startActivity(key) {
         state.activity = key;
-        state.screen = "activity";
         state.round = 0;
         state.score = 0;
-        state.selected = null;
-        state.lastCorrect = false;
         state.hintVisible = false;
         state.completed = false;
         state.turnIndex = 0;
         state.turnGame = null;
+        state.chapter = null;
+        state.missedCards = [];
+        state.sessionCards = [];
+        state.sessionOwn = 0;
+        state.sessionAsked = 0;
+        state.screen = key === "turns" ? "activity" : "chapters";
         render();
       }
 
@@ -752,17 +1347,95 @@
           state.name = name.slice(0, 32);
           state.screen = "home";
         } else if (form.dataset.form === "profile") {
-          for (const key of Object.keys(state.profile)) state.profile[key] = String(data.get(key) || "").trim().slice(0, 60);
-          form.querySelector("button[type=submit]").textContent = "Saved for this visit ✓";
+          const name = String(data.get("name") || "").trim();
+          if (name) state.name = name.slice(0, 32);
+          for (const key of Object.keys(state.profile)) state.profile[key] = String(data.get(key) || "").trim().slice(0, 100);
+          render();
+          return;
+        } else if (form.dataset.form === "voice-settings") {
+          state.voiceSettings = {
+            voiceURI: String(data.get("voiceURI") || ""),
+            rate: Number(data.get("rate")),
+            pitch: Number(data.get("pitch"))
+          };
+          state.pauseSeconds = Number(data.get("pauseSeconds"));
+          render();
           return;
         }
         render();
       });
 
-      app.addEventListener("click", event => {
+      document.addEventListener("click", event => {
         const button = event.target.closest("button[data-action]");
-        if (!button) return;
-        const action = button.dataset.action;
+        const actionElement = button || event.target.closest("a[data-action]");
+        if (!actionElement) return;
+        if (actionElement.tagName === "A") event.preventDefault();
+        const action = actionElement.dataset.action;
+        if (action === "select-chapter") {
+          startStoryChapter(Number(button.dataset.chapterIndex));
+          return;
+        }
+        if (action === "chapters") {
+          stopTimer();
+          state.completed = false;
+          state.screen = "chapters";
+          render();
+          return;
+        }
+        if (action === "chart") {
+          state.screen = "chart";
+          render();
+          return;
+        }
+        if (action === "steps") {
+          state.screen = "steps";
+          render();
+          return;
+        }
+        if (action === "night-mode") {
+          state.nightMode = !state.nightMode;
+          render();
+          return;
+        }
+        if (action === "start-pause") {
+          state.phase = "pause";
+          state.remaining = state.pauseSeconds;
+          render();
+          return;
+        }
+        if (action === "finish-pause") {
+          stopTimer();
+          state.phase = "answer";
+          render();
+          return;
+        }
+        if (action === "read-story") {
+          speak(getQuestionNarration());
+          return;
+        }
+        if (action === "show-hint") {
+          state.hintVisible = true;
+          render();
+          return;
+        }
+        if (action === "retry-card") {
+          state.phase = "ask";
+          state.hintVisible = false;
+          render();
+          return;
+        }
+        if (action === "mark-own") {
+          markStoryAnswer(true);
+          return;
+        }
+        if (action === "mark-help") {
+          markStoryAnswer(false);
+          return;
+        }
+        if (action === "retry-missed") {
+          if (state.missedCards.length) startStoryChapter(state.chapterIndex, state.missedCards.slice());
+          return;
+        }
         if (action === "home") {
           stopTimer();
           state.screen = state.name ? "home" : "welcome";
@@ -774,44 +1447,9 @@
           startActivity(button.dataset.activity);
           return;
         }
-        if (action === "answer" && !state.lastCorrect) {
-          const isMath = state.activity === "math";
-          const question = isMath ? questions[state.round % questions.length] : scenes[state.round % scenes.length];
-          const answer = isMath ? question.a * question.b : question.answer;
-          state.selected = button.dataset.answer;
-          state.lastCorrect = String(state.selected) === String(answer);
-          if (state.lastCorrect) {
-            state.score += 1;
-            state.stars += 1;
-          }
-          render();
-          return;
-        }
-        if (action === "talk-answer" && state.selected === null) {
-          state.selected = button.dataset.kind;
-          if (state.selected === "own") {
-            state.score += 1;
-            state.stars += 1;
-          }
-          render();
-          return;
-        }
-        if (action === "reveal") {
-          state.hintVisible = !state.hintVisible;
-          render();
-          return;
-        }
-        if (action === "next") {
-          const total = state.activity === "math" ? questions.length : state.activity === "talk" ? talkPrompts.length : scenes.length;
-          state.round += 1;
-          state.selected = null;
-          state.lastCorrect = false;
-          if (state.round >= total) state.completed = true;
-          render();
-          return;
-        }
         if (action === "again") {
-          startActivity(state.activity);
+          if (state.activity === "turns") startActivity(state.activity);
+          else startStoryChapter(state.chapterIndex);
           return;
         }
         if (action === "wait-level") {
