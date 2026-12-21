@@ -560,12 +560,12 @@
         { icons: ["🦘", "📚"], question: "Would you like to jump or read?", answer: "I would like to ______.", choices: ["jump", "read"] }
       ];
       const actionCards = [
-        { icon: "🏃", question: "What is happening?", answer: "They are r______.", full: "They are running." },
-        { icon: "😴", question: "What is happening?", answer: "They are s______.", full: "They are sleeping." },
-        { icon: "🍎", question: "What is happening?", answer: "They are e______.", full: "They are eating." },
-        { icon: "📖", question: "What is happening?", answer: "They are r______.", full: "They are reading." },
-        { icon: "😊", question: "How might this person feel?", answer: "They feel h______.", full: "They feel happy." },
-        { icon: "😢", question: "How might this person feel?", answer: "They feel s______.", full: "They feel sad." },
+        { icon: "🏃", question: "What is happening?", answer: "He is r______.", full: "He is running." },
+        { icon: "😴", question: "What is happening?", answer: "He is s______.", full: "He is sleeping." },
+        { icon: "🍎", question: "What is happening?", answer: "He is e______.", full: "He is eating." },
+        { icon: "📖", question: "What is happening?", answer: "He is r______.", full: "He is reading." },
+        { icon: "😊", question: "How might this person feel?", answer: "He feels h______.", full: "He feels happy." },
+        { icon: "😢", question: "How might this person feel?", answer: "He feels s______.", full: "He feels sad." },
         { icon: "🙂 😟 😠 😴", question: "How do you feel today?", answer: "Today I feel ______." }
       ];
       const conversationCards = [
@@ -573,7 +573,7 @@
         { icon: "⚽", question: "What did you play today?", answer: "I played ______." },
         { icon: "👨‍👩‍👧", question: "Who did you spend time with?", answer: "I spent time with ______." },
         { icon: "🎨", question: "What would you like to do now?", answer: "I would like to ______." },
-        { icon: "💛", question: "How are you feeling today?", answer: "I feel ______.", turn: "Now you can ask your partner how they feel." },
+        { icon: "💛", question: "How are you feeling today?", answer: "I feel ______.", turn: "Now you can ask your partner how he feels." },
         { icon: "🧱", question: "What is a game you enjoy?", answer: "A game I enjoy is ______.", turn: "Now invite your partner to answer too." }
       ];
       const positionChapterDefs = [
@@ -658,7 +658,7 @@
               cards = objectCards.map(([icon, question, answer], index) => ({ id: `${definition.id}-${index}`, icon, question, answer }));
             } else if (definition.id === "about-me") {
               cards = [
-                { id: "about-name", icon: "🙂", question: "What name do you like to be called?", ...profileAnswer("name", "My name is ", ".") },
+                { id: "about-name", icon: "🙂", question: "What's your name?", ...profileAnswer("name", "My name is ", ".") },
                 { id: "about-age", icon: "🔢", question: "How old are you?", ...profileAnswer("age", "I am ", " years old.") },
                 { id: "about-city", icon: "🏠", question: "Where do you live?", ...profileAnswer("city", "I live in ") },
                 { id: "about-food", icon: "🍎", question: "What food do you enjoy?", ...profileAnswer("food", "I like ") },
@@ -982,7 +982,7 @@
               <label class="field">Favourite animal<input name="animal" maxlength="60" value="${escapeHTML(state.profile.animal)}" placeholder="e.g. dogs"></label>
               <label class="field">Favourite colour<input name="colour" maxlength="60" value="${escapeHTML(state.profile.colour)}" placeholder="e.g. blue"></label>
               <label class="field">Who is in the family?<input name="family" maxlength="100" value="${escapeHTML(state.profile.family)}" placeholder="e.g. Mum, Dad and me"></label>
-              <p class="field-help">These details personalize the “All About Me” pages. They stay in memory while this page is open. Answers are never recorded.</p>
+              <p class="field-help">These details personalize the “All About Me” pages. The details stay in memory while this page is open. Answers are never recorded.</p>
               <button class="button soft" type="submit">Save these hints</button>
             </form>
           </details>
