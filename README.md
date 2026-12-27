@@ -3,7 +3,7 @@
 A calm, child-friendly learning hub that brings together four short activities:
 
 - **Times tables** — three chapters (2, 5, and 10 times tables), with 12 pages each and large grouped counting circles.
-- **Talk with me** — five chapters covering naming, personal details, choices, actions, and conversations.
+- **Talk with me** — six chapters covering naming, personal details, choices, actions, conversations, and 100 Who/What/Where/When/Why question cards.
 - **Comprehension** — five picture-based chapters for on, under, in, beside, and behind.
 - **Taking turns** — a shared play routine with three activities and adjustable quiet pauses.
 

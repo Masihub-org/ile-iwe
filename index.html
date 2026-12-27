@@ -543,7 +543,8 @@
         { id: "about-me", word: "Two", title: "All About Me", subtitle: "Name, age, favourites", icon: "🙂", tint: 2 },
         { id: "choices", word: "Three", title: "You Choose!", subtitle: "Two choices, one answer", icon: "🥤", tint: 3 },
         { id: "actions", word: "Four", title: "What is happening?", subtitle: "Actions and feelings", icon: "🏃", tint: 4 },
-        { id: "conversations", word: "Five", title: "Real Conversations", subtitle: "Sentence starters and turns", icon: "☀️", tint: 5 }
+        { id: "conversations", word: "Five", title: "Real Conversations", subtitle: "Sentence starters and turns", icon: "☀️", tint: 5 },
+        { id: "wh-questions", word: "Six", title: "WH Question Cards", subtitle: "100 cards: Who, What, Where, When, Why", icon: "❓", tint: 4 }
       ];
       const objectCards = [
         ["🍎", "What is this?", "It is an apple."], ["🐶", "What is this?", "It is a dog."],
@@ -575,6 +576,44 @@
         { icon: "🎨", question: "What would you like to do now?", answer: "I would like to ______." },
         { icon: "💛", question: "How are you feeling today?", answer: "I feel ______.", turn: "Now you can ask your partner how he feels." },
         { icon: "🧱", question: "What is a game you enjoy?", answer: "A game I enjoy is ______.", turn: "Now invite your partner to answer too." }
+      ];
+      const whQuestionDefs = [
+        { category: "Who", icon: "🧑", questions: [
+          "Who is in your family?", "Who is your teacher?", "Who helps you at home?", "Who is your best friend?",
+          "Who makes your meals?", "Who takes you to school?", "Who is in this picture?", "Who do you play with?",
+          "Who looks after you?", "Who can you ask for help?", "Who lives with you?", "Who is your favourite person?",
+          "Who do you talk to?", "Who is driving the car?", "Who is cooking in the kitchen?", "Who helps the doctor?",
+          "Who is reading a book?", "Who is wearing a coat?", "Who is playing outside?", "Who is cleaning the room?"
+        ]},
+        { category: "What", icon: "🎒", questions: [
+          "What do you eat for breakfast?", "What are you wearing?", "What is in your bag?", "What do you like to read?",
+          "What do you use to write?", "What can you do outdoors?", "What is this?", "What do you do at school?",
+          "What do you drink in the morning?", "What is your favourite food?", "What is your favourite toy?",
+          "What do you use to keep warm?", "What do you see in the sky?", "What is happening in the picture?",
+          "What would you like to do today?", "What do you need for a bath?", "What can you cut with scissors?",
+          "What do you wear on your feet?", "What colour do you like?", "What is your favourite animal?"
+        ]},
+        { category: "Where", icon: "🗺️", questions: [
+          "Where do you sleep?", "Where do you eat dinner?", "Where do you buy food?", "Where do you read books?",
+          "Where do you go to school?", "Where do you brush your teeth?", "Where do you take a bath?", "Where do you play?",
+          "Where do you sit in a classroom?", "Where do buses stop?", "Where do you wait for a bus?", "Where can you see trees?",
+          "Where do you keep your coat?", "Where do you put dirty clothes?", "Where is the kitchen?", "Where is the bathroom?",
+          "Where do you see animals?", "Where does the sun rise?", "Where do you keep toys?", "Where do you find the moon?"
+        ]},
+        { category: "When", icon: "🕰️", questions: [
+          "When do you get up?", "When do you go to school?", "When do you eat lunch?", "When do you go to bed?",
+          "When does it rain?", "When do the birds sing?", "When do you wear pyjamas?", "When do you brush your teeth?",
+          "When do you wash your hands?", "When do you celebrate a birthday?", "When do you feel happy?", "When do you feel tired?",
+          "When do you wear a coat?", "When do you use an umbrella?", "When do you have breakfast?", "When do you watch the sunset?",
+          "When do you say good morning?", "When do you say goodnight?", "When do you go outside?", "When do you take a rest?"
+        ]},
+        { category: "Why", icon: "💡", questions: [
+          "Why do we wash our hands?", "Why do we wear a coat?", "Why do we sleep?", "Why do we drink water?",
+          "Why do we eat food?", "Why do we brush our teeth?", "Why do we read books?", "Why do we go to school?",
+          "Why do we use an umbrella?", "Why do we wear shoes?", "Why do plants need sunlight?", "Why do we wear sunscreen?",
+          "Why do we look after pets?", "Why do we recycle?", "Why do we wear helmets?", "Why do we use seat belts?",
+          "Why do we stop at a red light?", "Why do we lock the door?", "Why do we share toys?", "Why do we ask for help?"
+        ]}
       ];
       const positionChapterDefs = [
         { id: "on", word: "One", title: "On", subtitle: "On top of things", icon: "⬆️", relation: "on", tint: 1, items: [["⚽", "ball", "table", "under"], ["🍎", "apple", "table", "under"], ["🥤", "cup", "table", "under"], ["⭐", "star", "box", "in"], ["📖", "book", "box", "beside"]] },
@@ -670,6 +709,15 @@
               cards = choiceCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
             } else if (definition.id === "actions") {
               cards = actionCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
+            } else if (definition.id === "wh-questions") {
+              cards = whQuestionDefs.flatMap((group, groupIndex) => group.questions.map((question, questionIndex) => ({
+                id: `${definition.id}-${groupIndex}-${questionIndex}`,
+                icon: group.icon,
+                category: group.category,
+                question,
+                answer: "You can answer in any way.",
+                starter: "Share a word, point, sign or sentence."
+              })));
             } else {
               cards = conversationCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
             }
@@ -1138,7 +1186,7 @@
             <header class="story-header">
               <button class="button secondary" type="button" data-action="chapters" aria-label="Back to chapters">‹</button>
               <div class="story-title">
-                <p class="eyebrow">Chapter ${escapeHTML(state.chapter.word)}</p>
+                <p class="eyebrow">Chapter ${escapeHTML(state.chapter.word)}${card.category ? ` · ${escapeHTML(card.category)}` : ""}</p>
                 <h2>${escapeHTML(state.chapter.title)}</h2>
               </div>
               <span class="page-count">Page ${state.round + 1} of ${state.sessionCards.length}</span>
