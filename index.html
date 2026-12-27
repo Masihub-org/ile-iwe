@@ -359,14 +359,43 @@
       align-content: center;
       gap: 7px;
       padding: 10px 5px;
+      border: 0;
       border-right: 1px solid #4d4d4d;
       background: #fff;
       color: var(--ink);
       text-align: center;
+      cursor: pointer;
+      font: inherit;
+      transition: background .16s ease, transform .16s ease;
+    }
+    .wh-option:hover { background: #f4f8f3; }
+    .wh-option:active { transform: scale(.97); }
+    .wh-option.correct {
+      background: #dff3e7;
+      color: #1f7251;
+      box-shadow: inset 0 0 0 5px #63b58c;
+    }
+    .wh-option.wrong {
+      background: #ffe4df;
+      color: #a33b2f;
+      box-shadow: inset 0 0 0 5px #e18a7c;
     }
     .wh-option:last-child { border-right: 0; }
     .wh-option-icon { font-size: clamp(3.2rem, 10vw, 4.8rem); line-height: 1; }
     .wh-option-label { font-size: .82rem; font-weight: 800; line-height: 1.12; }
+    .wh-feedback {
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+      margin: 12px auto 0;
+      padding: 8px 15px;
+      border-radius: 14px;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      font-weight: 900;
+      text-align: center;
+    }
+    .wh-feedback.correct { background: #dff3e7; color: #1f7251; }
+    .wh-feedback.wrong { background: #ffe4df; color: #a33b2f; }
     .wh-category-tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -709,6 +738,8 @@
         timer: null,
         remaining: 0,
         countdownPaused: false,
+        whSelectedOption: null,
+        whFeedback: null,
         chapter: null,
         chapterIndex: 0,
         sessionCards: [],
@@ -805,7 +836,14 @@
                   : question,
                 answer: "You can answer in any way.",
                 starter: "Share a word, point, sign or sentence.",
-                options: questionIndex === 0 ? whOptions[group.category] : whFallbackOptions[group.category]
+                options: questionIndex === 0 ? whOptions[group.category] : whFallbackOptions[group.category],
+                correctOption: questionIndex === 0
+                  ? (group.category === "Who" ? 1
+                    : group.category === "What" ? 1
+                    : group.category === "Where" ? 2
+                    : group.category === "When" ? 0
+                    : 0)
+                  : 0
               })));
             } else {
               cards = conversationCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
@@ -969,6 +1007,8 @@
         state.hintVisible = false;
         state.countdownPaused = false;
         state.completed = false;
+        state.whSelectedOption = null;
+        state.whFeedback = null;
         state.screen = "session";
         render();
       }
@@ -976,6 +1016,8 @@
       function markStoryAnswer(own) {
         const card = state.sessionCards[state.round];
         if (!card) return;
+        state.whSelectedOption = null;
+        state.whFeedback = null;
         state.sessionAsked += 1;
         const chapterKey = `${state.activity}-${state.chapter.id}`;
         const stats = state.chapterStats[chapterKey] || { attempts: 0, own: 0 };
@@ -1249,9 +1291,13 @@
           ? ""
           : "";
         const figure = isWhQuestions
-          ? `<div class="wh-options" aria-label="Picture choices">${card.options.map(([icon, label]) =>
-              `<div class="wh-option"><span class="wh-option-icon" aria-hidden="true">${icon}</span><span class="wh-option-label">${escapeHTML(label)}</span></div>`
-            ).join("")}</div>`
+          ? `<div class="wh-options" aria-label="Picture choices">${card.options.map(([icon, label], optionIndex) => {
+              const optionState = state.whSelectedOption === optionIndex
+                ? (optionIndex === card.correctOption ? "correct" : "wrong")
+                : "";
+              return `<button class="wh-option ${optionState}" type="button" data-action="choose-wh-answer" data-option="${optionIndex}" aria-label="${escapeHTML(label)}" aria-pressed="${state.whSelectedOption === optionIndex}"><span class="wh-option-icon" aria-hidden="true">${icon}</span><span class="wh-option-label">${escapeHTML(label)}</span></button>`;
+            }).join("")}</div>
+            ${state.whFeedback ? `<div class="wh-feedback ${state.whFeedback.type}" role="status" aria-live="polite">${state.whFeedback.type === "correct" ? "Great! High five! 🙌" : "Try again!"}</div>` : ""}`
           : isMath
           ? renderCountGroups(card)
           : isComprehension
@@ -1604,6 +1650,18 @@
           state.phase = "ask";
           state.autoReadQuestion = state.chapter?.id !== "wh-questions";
           state.hintVisible = false;
+          state.whSelectedOption = null;
+          state.whFeedback = null;
+          render();
+          return;
+        }
+        if (action === "choose-wh-answer") {
+          const card = state.sessionCards[state.round];
+          if (!card) return;
+          const optionIndex = Number(button.dataset.option);
+          const isCorrect = optionIndex === card.correctOption;
+          state.whSelectedOption = optionIndex;
+          state.whFeedback = { type: isCorrect ? "correct" : "wrong" };
           render();
           return;
         }
