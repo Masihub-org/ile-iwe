@@ -18,3 +18,5 @@ Enter a name to see the activity menu. The grown-up corner lets an adult persona
 The interface supports keyboard focus, screen-reader labels, small screens, and reduced-motion preferences. A new activity question is read aloud once when it appears; page instructions and progress text stay silent. **Read aloud** or **Read it to me** repeats the current task, numbers, or revealed answer. Activity prompts include the child's name. **Stop voice** stops speech, and the read-aloud controls can be used to retry if speech fails.
 
 Each page has a quiet pause, answer reveal, self-rating, and a retry option. The thinking timer can be paused or resumed before it reveals the answer. Pages marked “Not yet” or “I had help” can be practised again at the end of the chapter. Children can pause or leave at any point. The turn-taking activity supports non-speaking participation and lets the child choose a play activity and adjust the wait length while playing.
+
+The WH Question Cards use picture-card layouts for Who, What, Where, When, and Why. These cards do not start or offer audio reading.

@@ -323,6 +323,74 @@
     .story-visual svg { width: min(100%, 290px); height: auto; }
     .story-question { margin: 0 auto; color: var(--question-color, #c05a43); font-size: clamp(1.7rem, 5vw, 2.35rem); font-weight: 900; line-height: 1.2; letter-spacing: -.03em; }
     .story-read { margin-top: 13px; }
+    .wh-question-card .story-visual {
+      min-height: 180px;
+      margin-bottom: 22px;
+      background: rgb(255 255 255 / 88%);
+      font-size: 5.7rem;
+    }
+    .wh-question-card .story-question {
+      max-width: 510px;
+      color: var(--ink);
+      font-size: clamp(1.8rem, 5vw, 2.55rem);
+    }
+    .wh-question-card .story-category {
+      margin: 0 0 8px;
+      color: var(--question-color, #c05a43);
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .wh-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid #4d4d4d;
+      background: #fff;
+    }
+    .wh-option {
+      display: grid;
+      min-height: 170px;
+      align-content: center;
+      gap: 7px;
+      padding: 10px 5px;
+      border-right: 1px solid #4d4d4d;
+      background: #fff;
+      color: var(--ink);
+      text-align: center;
+    }
+    .wh-option:last-child { border-right: 0; }
+    .wh-option-icon { font-size: clamp(3.2rem, 10vw, 4.8rem); line-height: 1; }
+    .wh-option-label { font-size: .82rem; font-weight: 800; line-height: 1.12; }
+    .wh-category-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 14px;
+    }
+    .wh-category-tab {
+      display: grid;
+      min-height: 62px;
+      align-content: center;
+      gap: 3px;
+      border: 2px solid var(--tab-color);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--tab-color);
+      font-size: clamp(.58rem, 1.8vw, .75rem);
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+    }
+    .wh-category-tab span { font-size: clamp(1.15rem, 4vw, 1.6rem); }
+    .wh-category-tab.active { background: var(--tab-color); color: #fff; }
     .story-phase { display: grid; justify-items: center; gap: 10px; margin-top: 22px; }
     .phase-ring {
       position: relative;
@@ -710,13 +778,34 @@
             } else if (definition.id === "actions") {
               cards = actionCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
             } else if (definition.id === "wh-questions") {
+              const whOptions = {
+                Who: [["👨‍🚒", "firefighter"], ["🧑‍🍳", "baker"], ["👩‍🍳", "waitress"]],
+                What: [["🍔", "hamburger"], ["🍞", "buttered toast"], ["🥛", "milk"]],
+                Where: [["📮", "in the mailbox"], ["🚰", "in the sink"], ["🛏️", "in bed"]],
+                When: [["⛈️", "during a storm"], ["🌞", "when it's sunny"], ["❄️", "when it's cold"]],
+                Why: [["🏃", "to keep our body hydrated"], ["🧜", "to turn into a fish"], ["🫧", "to make bubbles in our tummy"]]
+              };
+              const whFallbackOptions = {
+                Who: [["👨‍👩‍👧", "family"], ["🧑‍🏫", "teacher"], ["🧑‍🤝‍🧑", "friend"]],
+                What: [["✏️", "pencil"], ["🧸", "toy"], ["👕", "clothes"]],
+                Where: [["🏠", "home"], ["🏫", "school"], ["🌳", "outside"]],
+                When: [["🌅", "morning"], ["☀️", "daytime"], ["🌙", "night"]],
+                Why: [["🧼", "stay clean"], ["🛡️", "stay safe"], ["💧", "stay healthy"]]
+              };
               cards = whQuestionDefs.flatMap((group, groupIndex) => group.questions.map((question, questionIndex) => ({
                 id: `${definition.id}-${groupIndex}-${questionIndex}`,
                 icon: group.icon,
                 category: group.category,
-                question,
+                question: questionIndex === 0
+                  ? (group.category === "Who" ? "Who makes cookies?"
+                    : group.category === "What" ? "What do you eat for breakfast?"
+                    : group.category === "Where" ? "Where do you sleep?"
+                    : group.category === "When" ? "When do you hear thunder?"
+                    : "Why do we drink water?")
+                  : question,
                 answer: "You can answer in any way.",
-                starter: "Share a word, point, sign or sentence."
+                starter: "Share a word, point, sign or sentence.",
+                options: questionIndex === 0 ? whOptions[group.category] : whFallbackOptions[group.category]
               })));
             } else {
               cards = conversationCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
@@ -876,7 +965,7 @@
         state.retrying = Boolean(cardsOverride);
         state.round = 0;
         state.phase = "ask";
-        state.autoReadQuestion = true;
+        state.autoReadQuestion = chapter.id !== "wh-questions";
         state.hintVisible = false;
         state.countdownPaused = false;
         state.completed = false;
@@ -943,7 +1032,8 @@
         stopSpeaking();
         starCount.textContent = String(state.stars);
         document.body.classList.toggle("night-theme", state.nightMode);
-        readAloudButton.hidden = state.screen !== "session" && !(state.screen === "activity" && state.activity === "turns");
+        const isWhQuestions = state.activity === "talk" && state.chapter?.id === "wh-questions";
+        readAloudButton.hidden = isWhQuestions || (state.screen !== "session" && !(state.screen === "activity" && state.activity === "turns"));
         if (state.screen === "welcome") app.innerHTML = renderWelcome();
         else if (state.screen === "home") app.innerHTML = renderHome();
         else if (state.screen === "chapters") app.innerHTML = renderChapterList();
@@ -1144,8 +1234,25 @@
         if (!card || !state.chapter) return "";
         const isMath = state.activity === "math";
         const isComprehension = state.activity === "comprehension";
-        const color = `var(--deep${state.chapter.tint})`;
-        const figure = isMath
+        const isWhQuestions = state.chapter.id === "wh-questions";
+        const whCategoryStyles = {
+          Who: { color: "#b84b5d", tint: "#ffe1e5", icon: "🧑" },
+          What: { color: "#d18a16", tint: "#fff0c8", icon: "✏️" },
+          Where: { color: "#2d9661", tint: "#dff3e7", icon: "🗺️" },
+          When: { color: "#3d78ad", tint: "#dfeef9", icon: "🕰️" },
+          Why: { color: "#7b5aa6", tint: "#eee7f5", icon: "💡" }
+        };
+        const whCategory = whCategoryStyles[card.category];
+        const color = isWhQuestions ? whCategory.color : `var(--deep${state.chapter.tint})`;
+        const pageTint = isWhQuestions ? whCategory.tint : `var(--tint${state.chapter.tint})`;
+        const categoryTabs = isWhQuestions
+          ? ""
+          : "";
+        const figure = isWhQuestions
+          ? `<div class="wh-options" aria-label="Picture choices">${card.options.map(([icon, label]) =>
+              `<div class="wh-option"><span class="wh-option-icon" aria-hidden="true">${icon}</span><span class="wh-option-label">${escapeHTML(label)}</span></div>`
+            ).join("")}</div>`
+          : isMath
           ? renderCountGroups(card)
           : isComprehension
             ? renderPositionScene(card)
@@ -1158,7 +1265,9 @@
         const answerNote = state.phase === "answer"
           ? [card.answerWords, card.starter ? `Ideas: ${card.starter}` : "", card.turn ? `↪ ${card.turn}` : ""].filter(Boolean).join(" · ")
           : "";
-        const phasePanel = state.phase === "pause"
+        const phasePanel = isWhQuestions
+          ? ""
+          : state.phase === "pause"
           ? `<div class="story-phase">
               <button class="phase-ring" id="phase-ring" type="button" data-action="toggle-countdown" style="--ring-color:${color};--ring-progress:${Math.round(((state.pauseSeconds - state.remaining) / state.pauseSeconds) * 360)}deg" aria-label="${state.countdownPaused ? "Resume" : "Pause"} the thinking timer" aria-pressed="${state.countdownPaused}"><span aria-hidden="true">${state.countdownPaused ? "▶" : "⏸"}</span></button>
               <p class="phase-caption" id="wait-caption" aria-live="polite">${state.countdownPaused ? "Timer paused · ready when you are" : `Quiet thinking time · ${state.remaining} seconds`}</p>
@@ -1170,7 +1279,13 @@
                 ${card.full && !state.hintVisible ? `<button class="button secondary" type="button" data-action="show-hint">Show the whole answer</button>` : ""}
               </div>`
             : "";
-        const footer = state.phase === "ask"
+        const footer = isWhQuestions
+          ? `<button class="button secondary" type="button" data-action="retry-card">↻ Try this card again</button>
+             <div class="answer-ratings">
+               <button class="button" type="button" data-action="mark-own">⭐ My own answer!</button>
+               <button class="button secondary" type="button" data-action="mark-help">I had help</button>
+             </div>`
+          : state.phase === "ask"
           ? `<button class="button large" type="button" data-action="start-pause">${isMath ? "🤔 I’ll work it out!" : state.activity === "talk" ? "🤫 Quiet lips… wait!" : "👀 Look and think!"}</button>
              <button class="button secondary" type="button" data-action="chapters">Take a break</button>`
           : state.phase === "pause"
@@ -1182,7 +1297,7 @@
                  <button class="button secondary" type="button" data-action="mark-help">${isMath ? "Not yet" : "I had help"}</button>
                </div>`;
         return `
-          <section class="storybook-page" style="--page-tint:var(--tint${state.chapter.tint});--question-color:${color}">
+          <section class="storybook-page${isWhQuestions ? " wh-question-card" : ""}" style="--page-tint:${pageTint};--question-color:${color}">
             <header class="story-header">
               <button class="button secondary" type="button" data-action="chapters" aria-label="Back to chapters">‹</button>
               <div class="story-title">
@@ -1192,9 +1307,12 @@
               <span class="page-count">Page ${state.round + 1} of ${state.sessionCards.length}</span>
             </header>
             <div class="story-content">
-              ${figure}
-              <p class="story-question">${escapeHTML(card.question)}</p>
-              <button class="button secondary story-read" type="button" data-action="read-story">🔊 Read it to me</button>
+              ${categoryTabs}
+              ${isWhQuestions ? "" : `<p class="story-category">${escapeHTML(card.category)} question</p>`}
+              <p class="story-question" ${isWhQuestions ? 'style="width:100%;max-width:520px;padding:8px 5px;border-top:1px solid #4d4d4d;border-bottom:1px solid #4d4d4d;background:#fff;color:#202b27;font-size:clamp(1.05rem,3vw,1.55rem)"' : ""}>${escapeHTML(card.question)}</p>
+              ${isWhQuestions ? figure : ""}
+              ${isWhQuestions ? "" : `<button class="button secondary story-read" type="button" data-action="read-story">🔊 Read it to me</button>`}
+              ${isWhQuestions ? "" : figure}
               ${phasePanel}
             </div>
             <footer class="story-footer">${footer}</footer>
@@ -1484,7 +1602,7 @@
         }
         if (action === "retry-card") {
           state.phase = "ask";
-          state.autoReadQuestion = true;
+          state.autoReadQuestion = state.chapter?.id !== "wh-questions";
           state.hintVisible = false;
           render();
           return;
