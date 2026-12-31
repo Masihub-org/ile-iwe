@@ -329,6 +329,17 @@
       background: rgb(255 255 255 / 88%);
       font-size: 5.7rem;
     }
+    .wh-card-illustration {
+      display: grid;
+      min-height: 150px;
+      width: min(250px, 82%);
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 46% 54% 48% 52%;
+      background: rgb(255 255 255 / 88%);
+      font-size: clamp(4.8rem, 16vw, 7.2rem);
+      line-height: 1;
+    }
     .wh-question-card .story-question {
       max-width: 510px;
       color: var(--ink);
@@ -809,6 +820,28 @@
             } else if (definition.id === "actions") {
               cards = actionCards.map((card, index) => ({ ...card, id: `${definition.id}-${index}` }));
             } else if (definition.id === "wh-questions") {
+              const whWhoCards = [
+                { icon: "👨‍👩‍👧‍👦", question: "Who makes meals at home?", options: [["🧑‍🍳", "the cook"], ["🧑‍🚒", "the firefighter"], ["🧑‍✈️", "the pilot"]], correctOption: 0 },
+                { icon: "🧑‍🏫", question: "Who is your teacher?", options: [["🧑‍🔬", "the scientist"], ["🧑‍🏫", "the teacher"], ["🧑‍🌾", "the gardener"]], correctOption: 1 },
+                { icon: "🏠", question: "Who helps you at home?", options: [["👩‍⚕️", "the nurse"], ["🏡", "a grown-up"], ["🧑‍🚀", "the astronaut"]], correctOption: 1 },
+                { icon: "🤝", question: "Who is your best friend?", options: [["🧒", "your friend"], ["👮", "the police officer"], ["🧑‍🚒", "the firefighter"]], correctOption: 0 },
+                { icon: "🍽️", question: "Who makes your meals?", options: [["🧑‍🎨", "the artist"], ["🧑‍🍳", "the cook"], ["🧑‍✈️", "the pilot"]], correctOption: 1 },
+                { icon: "🚌", question: "Who takes you to school?", options: [["🧑‍💼", "the driver or grown-up"], ["🧑‍🚀", "the astronaut"], ["🧑‍🔧", "the mechanic"]], correctOption: 0 },
+                { icon: "🖼️", question: "Who is in this picture?", options: [["🧑", "the person"], ["🐕", "the dog"], ["🌳", "the tree"]], correctOption: 0 },
+                { icon: "⚽", question: "Who do you play with?", options: [["🧑‍⚕️", "the doctor"], ["🧒", "a friend"], ["🧑‍🏫", "the teacher"]], correctOption: 1 },
+                { icon: "🛡️", question: "Who looks after you?", options: [["🦸", "a superhero"], ["🧑‍🚒", "the firefighter"], ["👨‍👩‍👧", "a caring grown-up"]], correctOption: 2 },
+                { icon: "🆘", question: "Who can you ask for help?", options: [["🧑‍🎤", "the singer"], ["🧑‍🏫", "a trusted adult"], ["🧑‍🌾", "the farmer"]], correctOption: 1 },
+                { icon: "🛋️", question: "Who lives with you?", options: [["👨‍👩‍👧‍👦", "your family"], ["🧑‍🚀", "the astronaut"], ["🧑‍✈️", "the pilot"]], correctOption: 0 },
+                { icon: "💛", question: "Who is your favourite person?", options: [["🧑‍⚕️", "someone you choose"], ["🧑‍🔬", "the scientist"], ["🧑‍💻", "the coder"]], correctOption: 0 },
+                { icon: "💬", question: "Who do you talk to?", options: [["🐈", "the cat"], ["🧑‍🤝‍🧑", "someone you trust"], ["🪴", "the plant"]], correctOption: 1 },
+                { icon: "🚗", question: "Who is driving the car?", options: [["🧑‍🎨", "the artist"], ["🧑‍🏭", "the worker"], ["🧑‍✈️", "the driver"]], correctOption: 2 },
+                { icon: "🍳", question: "Who is cooking in the kitchen?", options: [["🧑‍🍳", "the cook"], ["🧑‍🎤", "the singer"], ["🧑‍🚒", "the firefighter"]], correctOption: 0 },
+                { icon: "👩‍⚕️", question: "Who helps the doctor?", options: [["👩‍⚕️", "the nurse"], ["🧑‍🎨", "the artist"], ["🧑‍✈️", "the pilot"]], correctOption: 0 },
+                { icon: "📖", question: "Who is reading a book?", options: [["🧑‍🎓", "the reader"], ["🧑‍🔧", "the mechanic"], ["🧑‍🌾", "the farmer"]], correctOption: 0 },
+                { icon: "🧥", question: "Who is wearing a coat?", options: [["🧑‍⚕️", "the doctor"], ["🧒", "the person in the coat"], ["🧑‍🚀", "the astronaut"]], correctOption: 1 },
+                { icon: "🏃", question: "Who is playing outside?", options: [["🧑‍🍳", "the cook"], ["🧒", "the child"], ["🧑‍🏫", "the teacher"]], correctOption: 1 },
+                { icon: "🧹", question: "Who is cleaning the room?", options: [["🧑‍🎤", "the singer"], ["🧹", "the cleaner"], ["🧑‍✈️", "the pilot"]], correctOption: 1 }
+              ];
               const whOptions = {
                 Who: [["👨‍🚒", "firefighter"], ["🧑‍🍳", "baker"], ["👩‍🍳", "waitress"]],
                 What: [["🍔", "hamburger"], ["🍞", "buttered toast"], ["🥛", "milk"]],
@@ -825,19 +858,24 @@
               };
               cards = whQuestionDefs.flatMap((group, groupIndex) => group.questions.map((question, questionIndex) => ({
                 id: `${definition.id}-${groupIndex}-${questionIndex}`,
-                icon: group.icon,
+                icon: group.category === "Who" ? whWhoCards[questionIndex].icon : group.icon,
                 category: group.category,
-                question: questionIndex === 0
-                  ? (group.category === "Who" ? "Who makes cookies?"
-                    : group.category === "What" ? "What do you eat for breakfast?"
+                question: group.category === "Who"
+                  ? whWhoCards[questionIndex].question
+                  : questionIndex === 0
+                    ? (group.category === "What" ? "What do you eat for breakfast?"
                     : group.category === "Where" ? "Where do you sleep?"
                     : group.category === "When" ? "When do you hear thunder?"
                     : "Why do we drink water?")
                   : question,
                 answer: "You can answer in any way.",
                 starter: "Share a word, point, sign or sentence.",
-                options: questionIndex === 0 ? whOptions[group.category] : whFallbackOptions[group.category],
-                correctOption: questionIndex === 0
+                options: group.category === "Who"
+                  ? whWhoCards[questionIndex].options
+                  : questionIndex === 0 ? whOptions[group.category] : whFallbackOptions[group.category],
+                correctOption: group.category === "Who"
+                  ? whWhoCards[questionIndex].correctOption
+                  : questionIndex === 0
                   ? (group.category === "Who" ? 1
                     : group.category === "What" ? 1
                     : group.category === "Where" ? 2
@@ -1291,7 +1329,8 @@
           ? ""
           : "";
         const figure = isWhQuestions
-          ? `<div class="wh-options" aria-label="Picture choices">${card.options.map(([icon, label], optionIndex) => {
+          ? `<div class="wh-card-illustration" role="img" aria-label="Illustration: ${escapeHTML(card.question)}">${card.icon}</div>
+            <div class="wh-options" aria-label="Picture choices">${card.options.map(([icon, label], optionIndex) => {
               const optionState = state.whSelectedOption === optionIndex
                 ? (optionIndex === card.correctOption ? "correct" : "wrong")
                 : "";
